@@ -1,0 +1,21 @@
+{
+  "name": "kaiting",
+  "version": "1.0.0",
+  "private": true,
+  "description": "你还是剁手吧：想买又下不了手？开个庭，让朋友来判。Cloudflare Worker + D1。",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:split": "node scripts/build.mjs --split",
+    "test": "node scripts/build.mjs && node --test --disable-warning=ExperimentalWarning test/*.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

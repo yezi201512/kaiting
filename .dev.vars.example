@@ -1,0 +1,4 @@
+# 复制成 .dev.vars 后填写，只在本地 wrangler dev 时使用。.dev.vars 不会被提交。
+CONTACT_EMAIL=you@example.com
+CONTACT_WECHAT=
+IP_SALT=change-me-to-a-long-random-string

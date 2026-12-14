@@ -1,0 +1,19 @@
+name = "kaiting"
+main = "dist/worker.js"
+compatibility_date = "2025-01-01"
+
+# 每次 wrangler dev / wrangler deploy 之前先把 src/ 合成 dist/worker.js
+[build]
+command = "node scripts/build.mjs"
+
+# 先运行 npx wrangler d1 create kaiting，把输出里的 database_id 填到下面。
+# 本地 wrangler dev 不需要真实的编号，会自动模拟一个数据库。
+[[d1_databases]]
+binding = "DB"
+database_name = "kaiting"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# 联系方式和 IP_SALT 不要写在这里（会被提交到仓库），用后台或命令设置：
+#   npx wrangler secret put IP_SALT
+#   npx wrangler secret put CONTACT_EMAIL
+# 本地开发时写在 .dev.vars 里（已被 .gitignore 忽略），可以照着 .dev.vars.example 改。

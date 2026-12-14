@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你还是剁手吧</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ───── 法庭场景 ───── */
+.scene{display:block;width:100%;height:auto}
+.scene .exhibit[data-act]{cursor:pointer}
+.scene .sob{animation:sc-sob .46s ease-in-out infinite}
+.scene .tear{animation:sc-tear 1.5s ease-in infinite}
+.scene .tear.t2{animation-delay:.75s}
+.scene .tap{transform-origin:96px 110px;animation:sc-tap 1.8s ease-in infinite}
+.scene .down{transform-origin:96px 110px;transform:rotate(38deg)}
+.scene .twk{animation:sc-twk 1.6s ease-in-out infinite}
+.scene .twk.k2{animation-delay:.5s}.scene .twk.k3{animation-delay:1s}
+.scene .hop{animation:sc-hop .62s cubic-bezier(.3,.6,.4,1) infinite}
+.scene .wave{transform-origin:174px 122px;animation:sc-wave .31s ease-in-out infinite alternate}
+.scene .wave.r{transform-origin:216px 122px;animation-name:sc-wave-r}
+.scene .float{animation:sc-float 3.2s ease-in-out infinite}
+.scene .halo{transform-box:fill-box;transform-origin:50% 50%;animation:sc-halo 3.2s ease-in-out infinite}
+.scene .coin{animation:sc-coin 2.2s ease-in infinite;opacity:0}
+.scene .coin.c2{animation-delay:.7s}.scene .coin.c3{animation-delay:1.4s}
+.scene .flash{opacity:0}
+.scene.react .flash{animation:sc-flash .7s ease-out}
+.scene.react .pop{transform-box:fill-box;transform-origin:50% 50%;animation:sc-pop .6s cubic-bezier(.3,1.7,.5,1) both}
+.scene.react .down{animation:sc-slam .5s ease-in both}
+@keyframes sc-sob{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+@keyframes sc-tear{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(24px);opacity:0}}
+@keyframes sc-tap{0%,60%,100%{transform:rotate(-12deg)}72%{transform:rotate(38deg)}80%{transform:rotate(20deg)}88%{transform:rotate(38deg)}}
+@keyframes sc-twk{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes sc-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-9px)}}
+@keyframes sc-wave{from{transform:rotate(-9deg)}to{transform:rotate(7deg)}}
+@keyframes sc-wave-r{from{transform:rotate(9deg)}to{transform:rotate(-7deg)}}
+@keyframes sc-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes sc-halo{0%,100%{opacity:.75;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+@keyframes sc-coin{0%{transform:translate(0,0);opacity:0}12%{opacity:1}100%{transform:translate(-26px,-46px);opacity:0}}
+@keyframes sc-flash{0%{opacity:.75}100%{opacity:0}}
+@keyframes sc-pop{0%{transform:scale(.2);opacity:0}100%{transform:none;opacity:1}}
+@keyframes sc-slam{0%{transform:rotate(-30deg)}70%{transform:rotate(42deg)}100%{transform:rotate(38deg)}}
+/* 宣判过场：镜头推到法官，法槌高高举起，连敲两下 */
+.scene .bang{opacity:0}
+.scene.verdict .cam{transform-origin:0 0;animation:sc-zoom 2s cubic-bezier(.4,0,.2,1) both}
+.scene.verdict .tap{animation:sc-bang 2s ease-in both}
+.scene.verdict .bang{animation:sc-bangfx 2s linear both}
+.scene.verdict{animation:sc-shake 2s linear both}
+@keyframes sc-zoom{0%,9%{transform:none}28%,100%{transform:translate(77px,-132px) scale(2)}}
+@keyframes sc-bang{0%,31%{transform:rotate(-12deg)}47%{transform:rotate(-62deg)}55%{transform:rotate(38deg)}62%{transform:rotate(2deg)}70%,100%{transform:rotate(38deg)}}
+@keyframes sc-bangfx{0%,54%{opacity:0}56%{opacity:1}61%{opacity:0}69%{opacity:0}71%{opacity:1}82%,100%{opacity:0}}
+@keyframes sc-shake{0%,54%,60%,69%,75%,100%{transform:none}56%,71%{transform:translateY(4px)}58%,73%{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){
+  .scene .sob,.scene .tear,.scene .tap,.scene .twk,.scene .hop,.scene .wave,.scene .float,.scene .halo,.scene.react .flash,.scene.react .pop,.scene.react .down{animation:none}
+  .scene .coin{animation:none;opacity:1}
+}
+
+:root{
+  /* 版式沿用「挂满这棵树」：上面是紫色法庭场景，下面是暖色纸面和粗描边的控件。宽屏两栏。 */
+  --paper:#FFF7EA;
+  --card:#FFFFFF;
+  --ink:#1B2744;
+  --muted:#6B6F82;
+  --tan:#EAD8B6;
+  --line:#EAD8B6;
+  --gold:#F2B93B;
+  --plum:#7A3E86;
+  --yes:#2F6BE0;
+  --no:#C2303A;
+  --display:"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-text-size-adjust:100%;overflow-x:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 手机优先：场景通栏在上，内容在下 */
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column}
+.stage{position:relative;width:100%;background:linear-gradient(#3B2147,#6A3B6E);overflow:hidden;flex:none}
+#scene{position:relative;min-height:120px}
+#scene svg{display:block;width:100%;height:auto}
+#scene [data-act=zoom]{cursor:zoom-in}
+#scene [data-act=zoom]:focus{outline:none}
+#scene [data-act=zoom]:focus-visible{outline:3px solid var(--gold)}
+.hud{position:absolute;left:12px;top:12px;z-index:4}
+.brand{border:2px solid var(--ink);background:var(--card);border-radius:999px;box-shadow:0 3px 0 var(--ink);min-height:38px;line-height:1;font-family:var(--display);font-size:17px;color:var(--plum);padding:6px 14px}
+.brand:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+
+.panel{display:flex;flex-direction:column;gap:14px;min-width:0;width:100%;padding:16px 16px 28px}
+.foot{max-width:1040px;margin:0 auto;padding:0 16px 28px;font-size:12.5px;color:var(--muted);text-align:center}
+.actionbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-top:4px}
+.actionbar .btn{flex:1 1 auto;min-height:52px}
+@media(min-width:860px){
+  .wrap{display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);gap:48px;align-items:start;padding:28px 20px 40px}
+  .stage{position:sticky;top:20px;border:3px solid var(--ink);border-radius:28px;box-shadow:0 6px 0 var(--ink)}
+  .panel{padding:8px 0 0;max-width:34em}
+  .actionbar .btn{flex:0 0 auto;min-width:10em}
+}
+
+h1{font-family:var(--display);font-weight:400;line-height:1.15;text-wrap:balance;color:var(--plum);overflow-wrap:anywhere}
+.h-hero{font-size:clamp(40px,12vw,64px);letter-spacing:.02em}
+.h-page{font-size:34px}
+h2{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.3;color:var(--ink)}
+h3{font-size:16px;font-weight:700;line-height:1.4}
+h4{font-size:15px;font-weight:700;line-height:1.4}
+h1:focus{outline:none}
+.lede{font-size:17px;font-weight:500}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stack{display:flex;flex-direction:column;gap:12px}
+.tight{gap:2px}
+.meta{font-size:13px;font-weight:700;color:var(--muted)}
+.pill{flex:none;font-size:14px;font-weight:700;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:0 10px;background:var(--gold);white-space:nowrap}
+.tag{margin-left:6px;font-size:11.5px;font-weight:700;color:var(--muted);background:var(--card);border:1.5px solid var(--tan);border-radius:999px;padding:1px 8px;vertical-align:1px;white-space:nowrap}
+
+.btn{border:2px solid var(--ink);background:var(--card);border-radius:14px;padding:10px 18px;min-height:48px;font-weight:700;line-height:1.3;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.primary{background:var(--plum);color:#fff}
+.btn.danger{background:var(--no);color:#fff}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:14px;box-shadow:0 3px 0 var(--ink)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn svg{flex:none}
+.link{background:none;border:0;padding:0;color:var(--plum);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-align:left;line-height:1.5}
+.panel a{color:var(--plum);font-weight:700}
+
+.box{background:var(--card);border:2px solid var(--tan);border-radius:18px;padding:16px;box-shadow:0 4px 0 var(--tan)}
+.note{background:#FFF1C9;border:2px solid var(--gold);border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:500}
+.note.bad{background:#FCE6E7;border-color:var(--no);color:#7E1B23}
+.note.good{background:#E6EEFD;border-color:var(--yes);color:#163A80}
+.sitefoot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;border-top:2px dashed var(--tan);padding-top:14px;margin-top:8px}
+ul.plain{display:grid;gap:8px;padding-left:1.2em;list-style:disc}
+.steps{counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(s);font-family:var(--display);font-size:19px;line-height:28px;width:30px;height:30px;text-align:center;color:#fff;background:var(--plum);border:2px solid var(--ink);border-radius:50%}
+
+/* 表单 */
+.fields{display:flex;flex-direction:column;gap:8px}
+.field{display:flex;flex-direction:column;gap:8px}
+.lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lab label,.lab .lt{font-weight:700;font-size:14px}
+.cnt{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.req{color:var(--no);margin-left:2px}
+input[type=text],textarea,select{width:100%;border:2px solid var(--tan);background:#fff;border-radius:12px;padding:0 12px;font-size:16px;font-weight:500}
+input[type=text],select{height:46px}
+textarea{padding:10px 12px;height:72px;resize:none;display:block}
+textarea.tall{height:96px}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--plum);outline:none;box-shadow:0 0 0 3px rgba(122,62,134,.2)}
+input::placeholder,textarea::placeholder{color:#8A8D9C}
+input[readonly]{background:#FFFBF3;font-size:14px}
+.money{display:grid;grid-template-columns:minmax(0,1fr) 9.5em;gap:8px}
+.hint{font-size:12.5px;color:var(--muted)}
+.hint.c{text-align:center}
+.seg{display:inline-flex;align-self:flex-start;border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 3px 0 var(--ink);background:var(--card)}
+.seg button{border:0;background:var(--card);padding:8px 16px;font-weight:700;min-height:44px}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--gold)}
+/* 图标挑选：一行七个的小格子，名字只读给读屏软件，选中的名字写在下面的提示里 */
+.icons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ico{border:2px solid var(--tan);background:var(--card);border-radius:10px;padding:0;display:flex;align-items:center;justify-content:center;min-height:44px;box-shadow:0 2px 0 var(--tan)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico svg{display:block}
+.ico[aria-pressed=true]{border-color:var(--ink);background:#FFF1C9;box-shadow:0 2px 0 var(--ink);outline:2px solid var(--ink);outline-offset:-4px}
+.upl{position:relative;align-self:flex-start;cursor:pointer}
+.upl:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.upl input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.thumb{display:flex;gap:12px;align-items:center}
+.thumb img{width:96px;height:96px;object-fit:cover;border:2px solid var(--ink);border-radius:12px;background:#fff;display:block}
+.or{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--muted)}
+.or::before,.or::after{content:'';flex:1;border-top:2px dashed var(--tan)}
+
+/* 案卷 */
+.card{background:var(--card);border:2px solid var(--tan);border-radius:18px;box-shadow:0 4px 0 var(--tan);padding:14px;display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.card .item{font-weight:700;font-size:18px;overflow-wrap:anywhere;min-width:0}
+.card .facts{border-top:2px dashed var(--tan);padding-top:10px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.card .facts div{overflow-wrap:anywhere;white-space:pre-wrap}
+.stamp{align-self:flex-start;font-family:var(--display);font-size:26px;line-height:1;color:var(--no);border:3px solid var(--no);outline:2px solid var(--no);outline-offset:3px;border-radius:8px;padding:6px 16px;margin:4px 6px;transform:rotate(-4deg);background:rgba(255,255,255,.6);letter-spacing:.12em}
+
+/* 投票 */
+.verdicts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vbtn{height:64px;border:2px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);color:#fff;font-family:var(--display);font-size:24px;transition:transform .08s,box-shadow .08s}
+.vbtn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.vbtn.yes{background:var(--yes)}
+.vbtn.no{background:var(--no)}
+.vbtn[disabled]{opacity:.55;cursor:wait}
+
+/* 红蓝对决 */
+.vs{position:relative;padding-top:24px}
+.vs-bar{position:relative;height:118px;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);background:var(--no);overflow:hidden}
+.vs-yes{position:absolute;left:0;top:0;bottom:0;background:var(--yes);clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);transition:width .9s cubic-bezier(.3,1.3,.5,1)}
+.vs-cut{position:absolute;top:-4px;bottom:-4px;width:5px;background:var(--ink);transform:translateX(-50%) skewX(-12.4deg);transition:left .9s cubic-bezier(.3,1.3,.5,1)}
+.vs-side{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;color:#fff;padding:18px 16px 0;line-height:1}
+.vs-side.l{left:0;align-items:flex-start}
+.vs-side.r{right:0;align-items:flex-end}
+.vs-lab{font-family:var(--display);font-size:18px;letter-spacing:.06em}
+.vs-n{font-family:var(--display);font-weight:400;font-size:56px;line-height:1;margin-top:4px;font-variant-numeric:tabular-nums;text-shadow:0 3px 0 rgba(27,39,68,.45)}
+.vs-badge{position:absolute;top:24px;z-index:2;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:var(--gold);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:20px;line-height:1;color:var(--ink);transition:left .9s cubic-bezier(.3,1.3,.5,1)}
+.vs.still .vs-yes,.vs.still .vs-cut,.vs.still .vs-badge{transition:none}
+.sum{font-weight:700;text-align:center}
+
+/* 意见列表 */
+.ops{display:flex;flex-direction:column;gap:10px}
+.op{background:var(--card);border:2px solid var(--tan);border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 var(--tan);display:flex;flex-direction:column;gap:6px}
+.op.me{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.op .who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.op .who b{overflow-wrap:anywhere}
+.op p{overflow-wrap:anywhere;white-space:pre-wrap}
+.vt{font-size:12px;font-weight:700;color:#fff;border-radius:999px;padding:0 9px;line-height:1.7;border:1.5px solid var(--ink)}
+.vt.yes{background:var(--yes)}
+.vt.no{background:var(--no)}
+.mine{font-size:12px;font-weight:700;background:var(--gold);border:1.5px solid var(--ink);border-radius:999px;padding:0 9px;line-height:1.7}
+.notes{display:flex;flex-direction:column;gap:6px;margin-left:12px;padding-left:12px;border-left:3px solid var(--tan)}
+.notes p{font-size:14px}
+.add{display:inline-block;font-size:11.5px;font-weight:700;color:var(--plum);border:1.5px solid var(--plum);border-radius:6px;padding:0 5px;margin-right:6px;line-height:1.6;vertical-align:1px}
+.append{border-top:2px dashed var(--tan);padding-top:10px;margin-top:4px}
+
+/* 我的案子 */
+.cases{display:flex;flex-direction:column;gap:2px}
+.cases li{display:flex;flex-direction:column;gap:8px;padding:8px 0;border-top:2px dashed var(--tan)}
+.cases .crow{display:flex;align-items:center;gap:10px}
+.cases .crow .link:first-child{min-width:0}
+.cases .crow .del{margin-left:auto}
+.link.del{color:var(--no);flex:none;min-height:32px}
+.cases li:first-child{border-top:0;padding-top:0}
+.cases .link{overflow-wrap:anywhere}
+.st{flex:none;font-size:12px;font-weight:700;border:1.5px solid var(--ink);border-radius:999px;padding:0 9px;line-height:1.7;background:#E6EEFD}
+.st.done{background:#EEE7F0}
+
+.mgmt{border-top:2px dashed var(--line);padding-top:14px;gap:8px}
+.copyrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.confirm{border:2px solid var(--no);border-radius:14px;padding:12px;background:#FFF6F6;display:flex;flex-direction:column;gap:10px}
+.helper{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;border:2px dashed var(--tan);border-radius:14px;padding:10px 12px}
+.loading{padding:30px 0;text-align:center;color:var(--muted);font-weight:700}
+
+/* 提示 */
+.toast{position:absolute;left:50%;top:auto;bottom:10px;z-index:4;transform:translateX(-50%);white-space:nowrap;background:var(--gold);color:var(--ink);font-family:var(--display);font-size:19px;line-height:1.2;padding:7px 20px;border:2px solid var(--ink);border-radius:999px;box-shadow:0 4px 0 var(--ink);opacity:0;pointer-events:none;margin:0}
+.toast.on{animation:toast 1.8s ease both}
+@keyframes toast{0%{opacity:0;transform:translateX(-50%) scale(.5)}18%{opacity:1;transform:translateX(-50%) scale(1.08)}28%{transform:translateX(-50%) scale(1)}82%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-10px)}}
+
+/* 看大图 */
+.viewer{position:fixed;inset:0;z-index:60;background:rgba(16,12,28,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.viewer img{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);object-fit:contain;border:3px solid #fff;border-radius:14px;background:#fff}
+.viewer .btn{min-width:8em}
+
+@media(prefers-reduced-motion:reduce){
+  .btn,.vbtn{transition:none}
+  .vs-yes,.vs-cut,.vs-badge{transition:none}
+  .toast.on{animation:none;opacity:1}
+  .brand:active,.btn:active,.vbtn:active{transform:none}
+}
+
+/* 证物：图标和照片二选一 */
+.exseg{display:grid;grid-template-columns:1fr 1fr;align-self:stretch}
+.exseg button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;font-size:16px}
+.exseg button svg{flex:none}
+.exseg button[aria-pressed=false]{color:var(--muted)}
+.expanel{border:2px solid var(--ink);border-radius:14px;background:var(--card);padding:12px;display:grid;gap:10px;margin-top:-2px}
+
+/* 手机上法庭一直停在屏幕顶部，下边缘是一排小波浪，内容从波浪下面滚过去。
+   波浪用一块画好的 SVG 平铺。地板整段画在场景图里，波浪直接切在图上，不再另外垫一条色带，也就没有接缝。 */
+@media(max-width:859px){
+  html{scroll-padding-top:calc(100vw * 226 / 446 + 8px)}
+  html.typing{scroll-padding-top:28px}
+  .stage{position:sticky;top:0;z-index:5;padding-bottom:0;
+    background:linear-gradient(#2A1733,#2A1733) bottom/100% 16px no-repeat,linear-gradient(#3B2147,#6A3B6E);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cpath d='M0 0H40V3.82A11.18 11.18 0 0 0 30 10A11.18 11.18 0 0 1 10 10A11.18 11.18 0 0 0 0 3.82Z'/%3E%3C/svg%3E") 50% 100%/32px 16px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 15px) no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cpath d='M0 0H40V3.82A11.18 11.18 0 0 0 30 10A11.18 11.18 0 0 1 10 10A11.18 11.18 0 0 0 0 3.82Z'/%3E%3C/svg%3E") 50% 100%/32px 16px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 15px) no-repeat;
+    transition:padding-bottom .3s ease}
+  .panel{margin-top:-6px}
+  .toast{bottom:20px}
+  /* 正在输入时，法庭画面收上去，只留下那一排小波浪。
+     收放的两头都是确切的高度（0 和画面的真实高度），中途没有别的限制插进来，所以不会顿。 */
+  #scene{min-height:0;max-height:calc(100vw * 226 / 446);overflow:hidden;transition:max-height .3s ease}
+  .brand{font-size:14px;padding:4px 12px;min-height:32px;box-shadow:0 2px 0 var(--ink)}   /* 手机上「回到首页」小一点 */
+  .hud{transition:opacity .2s}
+  html.typing #scene{max-height:0}
+  html.typing .stage{padding-bottom:16px}
+  html.typing .hud{opacity:0;pointer-events:none}
+}
+@media(max-width:859px) and (prefers-reduced-motion:reduce){ #scene,.stage{transition:none} }
+/* 屏幕很矮时（比如横屏、或键盘把页面顶起来）不固定，免得挡住输入框 */
+@media(max-width:859px) and (max-height:520px){ .stage{position:relative;top:auto} html{scroll-padding-top:0} }
+
+/* 分享 */
+.sharerow{gap:10px}
+.panel a.btn{text-decoration:none;color:var(--ink)}
+.panel a.btn.primary{color:#fff}
+.poster{border-top:2px dashed var(--line);padding-top:14px;gap:12px}
+.pframe{align-self:center;width:min(100%,320px);min-height:150px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 4px 0 var(--ink);background:var(--paper);display:grid;place-items:center;text-align:center}
+.pframe img{display:block;width:100%;height:auto;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.wxguide{position:fixed;inset:0;z-index:60;background:rgba(27,39,68,.9);color:#fff;display:flex;flex-direction:column;align-items:flex-end;gap:18px;padding:10px 22px 22px}
+.wxarrow{margin-right:6px}
+.wxsteps{align-self:stretch;list-style:none;counter-reset:w;display:flex;flex-direction:column;gap:14px;font-family:var(--display);font-size:24px;line-height:1.35}
+.wxsteps li{counter-increment:w;display:flex;gap:12px;align-items:flex-start}
+.wxsteps li::before{content:counter(w);flex:none;width:34px;height:34px;line-height:32px;text-align:center;border-radius:50%;background:var(--gold);color:var(--ink);border:2px solid var(--ink)}
+.wxsteps .dots{font-family:var(--body);font-size:18px;line-height:28px;align-self:center;display:inline-block;vertical-align:middle;background:#fff;color:var(--ink);border-radius:8px;padding:0 6px}
+.wxguide .btn{align-self:center;margin-top:10px;color:var(--ink);min-width:8em}
+
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <section class="stage" aria-label="法庭">
+    <div class="hud">
+      <button class="brand" type="button" data-act="home" hidden>回到首页</button>
+    </div>
+    <div id="scene"></div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </section>
+  <section class="panel" id="panel"></section>
+</main>
+<p class="foot" id="pfoot" hidden>预览版：案件和投票只保存在这台设备上。</p>
+<div class="viewer" id="viewer" hidden></div>
+<noscript><p class="foot">这个网页需要打开 JavaScript 才能使用。</p></noscript>
+
+<script>
+/* 法庭场景：被告（三种状态）、法官、证物台。只负责画图，不存任何数据。 */
+window.Scene = (() => {
+'use strict';
+const INK = '#1B2744', FUR = '#F4EFE6', EAR = '#E9E2D6', SILVER = '#C7D2DE';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+let uid = 0;
+
+/* 证物图标：都画在 44×44 的格子里，底边贴着 y=44 */
+const ICON_ART = {
+  headphones: '<path d="M8 28a14 14 0 0 1 28 0" fill="none" stroke-width="5"/><rect x="3" y="24" width="11" height="19" rx="5" fill="#F2B93B"/><rect x="30" y="24" width="11" height="19" rx="5" fill="#F2B93B"/>',
+  phone: '<rect x="11" y="2" width="22" height="41" rx="5" fill="#3A4868"/><rect x="14" y="7" width="16" height="26" rx="2" fill="#62C6F7" stroke-width="1.5"/><circle cx="22" cy="38" r="2" fill="#FFFFFF" stroke-width="1.2"/>',
+  laptop: '<rect x="7" y="9" width="30" height="23" rx="3" fill="#3A4868"/><rect x="10" y="12" width="24" height="17" fill="#62C6F7" stroke-width="1.5"/><path d="M2 36h40l-3 7h-34z" fill="#C7D2DE"/>',
+  camera: '<rect x="14" y="7" width="12" height="8" rx="2" fill="#C7D2DE"/><rect x="4" y="13" width="36" height="28" rx="4" fill="#3A4868"/><circle cx="22" cy="27" r="9" fill="#62C6F7"/><circle cx="22" cy="27" r="3.5" fill="#FFFFFF" stroke-width="1.5"/>',
+  watch: '<rect x="15" y="1" width="14" height="12" rx="2" fill="#3A4868"/><rect x="15" y="33" width="14" height="10" rx="2" fill="#3A4868"/><circle cx="22" cy="23" r="12" fill="#FFFFFF"/><path d="M22 23v-7M22 23l5 3" fill="none" stroke-width="2"/>',
+  gamepad: '<path d="M10 17h24a8 8 0 0 1 8 8l-1 12a5 5 0 0 1 -9 2l-3 -5h-14l-3 5a5 5 0 0 1 -9 -2l-1 -12a8 8 0 0 1 8 -8z" fill="#9A56E8"/><path d="M13 23v8M9 27h8" fill="none" stroke="#FFFFFF" stroke-width="2.4"/><circle cx="30" cy="24" r="2.4" fill="#F2B93B" stroke-width="1.2"/><circle cx="35" cy="29" r="2.4" fill="#FF7BAC" stroke-width="1.2"/>',
+  shirt: '<path d="M14 5l-11 8 6 9 5 -3v24h16v-24l5 3 6 -9 -11 -8q-8 6 -16 0z" fill="#FF7BAC"/>',
+  shoe: '<path d="M4 42v-17h9l7 9 14 3q6 1 6 5z" fill="#FF8A24"/><path d="M4 37h36" fill="none" stroke-width="1.6"/><path d="M15 28l4 -3M19 33l4 -3" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>',
+  bag: '<path d="M14 17v-5a8 8 0 0 1 16 0v5" fill="none"/><rect x="5" y="16" width="34" height="27" rx="5" fill="#B97A45"/><rect x="18" y="24" width="8" height="8" rx="2" fill="#F2B93B" stroke-width="1.6"/>',
+  lipstick: '<path d="M17 17v-9l10 -6v15z" fill="#E8283C"/><rect x="16" y="16" width="12" height="10" fill="#F2B93B"/><rect x="13" y="25" width="18" height="18" rx="2" fill="#3A4868"/>',
+  food: '<path d="M24 9l5 -8" fill="none"/><path d="M11 14h22l-3 29h-16z" fill="#FFE9C9"/><rect x="8" y="9" width="28" height="7" rx="3.5" fill="#FF8A24"/><g fill="#3A2A1F" stroke="none"><circle cx="18" cy="37" r="2.2"/><circle cx="24" cy="38" r="2.2"/><circle cx="21" cy="32" r="2.2"/><circle cx="27" cy="33" r="2.2"/></g>',
+  sofa: '<rect x="11" y="11" width="22" height="20" rx="5" fill="#2DBE60"/><path d="M5 24a5 5 0 0 1 10 0v5h14v-5a5 5 0 0 1 10 0v14h-34z" fill="#59D9B0"/><path d="M9 38v5M35 38v5" fill="none"/>',
+  book: '<path d="M6 8q8 -4 16 0v34q-8 -4 -16 0z" fill="#62C6F7"/><path d="M22 8q8 -4 16 0v34q-8 -4 -16 0z" fill="#FFFFFF"/><path d="M26 17q4 -2 8 0M26 24q4 -2 8 0" fill="none" stroke-width="1.6"/>',
+  box: '<rect x="6" y="12" width="32" height="31" rx="4" fill="#9A56E8"/><path d="M6 21h32" fill="none"/><text x="22" y="39" text-anchor="middle" font-family="\'ZCOOL KuaiLe\',sans-serif" font-size="19" fill="#FFFFFF" stroke="none">?</text>'
+};
+const ICONS = [
+  { id: 'headphones', name: '耳机' }, { id: 'phone', name: '手机' }, { id: 'laptop', name: '电脑' }, { id: 'camera', name: '相机' },
+  { id: 'watch', name: '手表' }, { id: 'gamepad', name: '游戏' }, { id: 'shirt', name: '衣服' }, { id: 'shoe', name: '鞋' },
+  { id: 'bag', name: '包' }, { id: 'lipstick', name: '美妆' }, { id: 'food', name: '吃喝' }, { id: 'sofa', name: '家居' },
+  { id: 'book', name: '书' }, { id: 'box', name: '神秘盒子' }
+];
+/* 按物品名称里的关键词猜图标；先匹配上的先用，所以更具体的词放前面 */
+const KEYWORDS = [
+  ['headphones', /耳机|耳麦|耳塞|音箱|音响|airpods|buds|headphone|earphone|speaker/i],
+  ['watch', /手表|腕表|手环|watch/i],
+  ['phone', /手机|iphone|phone|pixel|galaxy|华为|小米/i],
+  ['laptop', /电脑|笔记本|显示器|键盘|鼠标|平板|ipad|macbook|laptop|\bpc\b|显卡/i],
+  ['camera', /相机|镜头|摄像|无人机|gopro|camera|拍立得/i],
+  ['gamepad', /游戏|手柄|switch|ps5|playstation|xbox|steam|乐高|手办|盲盒/i],
+  ['shoe', /鞋|靴|sneaker|shoe/i],
+  ['bag', /包|箱|bag/i],
+  ['shirt', /衣|裤|裙|外套|卫衣|羽绒|毛衣|衬衫|t恤|帽|围巾|jacket|coat|dress/i],
+  ['lipstick', /口红|唇|香水|粉底|面霜|精华|面膜|护肤|化妆|美妆|眼影|perfume/i],
+  ['food', /奶茶|咖啡|茶|酒|零食|蛋糕|巧克力|吃|喝|餐|火锅|烤/i],
+  ['sofa', /沙发|椅|桌|床|柜|灯|家具|地毯|窗帘|锅|吸尘器|空气炸锅|冰箱|洗衣机/i],
+  ['book', /书|漫画|kindle|课程/i]
+];
+const guessIcon = name => { const s = String(name || ''); for (const [id, re] of KEYWORDS) if (re.test(s)) return id; return 'box'; };
+const STROKE = 'stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+const iconSVG = (id, size) => '<svg viewBox="-2 -2 48 48" width="' + (size || 44) + '" height="' + (size || 44) + '" aria-hidden="true"><g ' + STROKE + '>' + (ICON_ART[id] || ICON_ART.box) + '</g></svg>';
+
+/* ── 各个部件 ── */
+const backdrop = '<rect x="-60" y="118" width="510" height="70" fill="#532C5C"/><rect x="-60" y="114" width="510" height="6" fill="#8A5A8C"/>'
+  + '<g fill="#6A3B6E"><rect x="24" y="130" width="52" height="46" rx="4"/><rect x="92" y="130" width="52" height="46" rx="4"/><rect x="246" y="130" width="52" height="46" rx="4"/><rect x="314" y="130" width="52" height="46" rx="4"/><rect x="-44" y="130" width="34" height="46" rx="4"/><rect x="400" y="130" width="34" height="46" rx="4"/></g>'
+  + '<rect x="0" y="0" width="16" height="188" fill="#8A5A8C"/><rect x="374" y="0" width="16" height="188" fill="#8A5A8C"/>'
+  + '<rect x="-60" y="186" width="510" height="50" fill="#2A1733"/>'
+  + '<polygon points="158,0 232,0 296,200 94,200" fill="#FFE9A8" opacity="0.2"/><ellipse cx="195" cy="204" rx="104" ry="12" fill="#FFE9A8" opacity="0.18"/>';
+
+const judge = mood => '<g transform="translate(10 38) scale(0.76)" opacity="0.92"><rect x="22" y="122" width="86" height="80" rx="6" fill="#8A5A3C"/>'
+  + '<path d="M40 124q0 -22 24 -22q24 0 24 22z" fill="#3A4868"/><path d="M57 103l7 11 7 -11z" fill="#FFFFFF" stroke-width="1.8"/>'
+  + '<path d="M50 72l-2 -16 14 8z" fill="' + EAR + '"/><path d="M78 72l2 -16 -14 8z" fill="' + EAR + '"/><circle cx="64" cy="84" r="19" fill="' + FUR + '"/>'
+  + '<g fill="#FFFFFF" stroke-width="2"><circle cx="45" cy="82" r="7"/><circle cx="44" cy="95" r="6"/><circle cx="83" cy="82" r="7"/><circle cx="84" cy="95" r="6"/><path d="M47 76q17 -17 34 0q-17 -7 -34 0z"/></g>'
+  + (mood === 'plead' ? '<path d="M54 78l9 3M74 78l-9 3M56 85h6M68 85h6M60 94h8" fill="none" stroke-width="2.2"/>'
+      : '<path d="M54 79h9M74 79h-9M56 85h6M68 85h6M59 93q5 4 10 0" fill="none" stroke-width="2.2"/>')
+  + '<rect x="14" y="114" width="102" height="13" rx="5" fill="#B97A45"/><circle cx="65" cy="162" r="16" fill="#F2B93B"/>'
+  + '<path d="M65 152v20M55 156h20M55 156l-4 8h8zM75 156l-4 8h8z" fill="none" stroke-width="1.8"/><rect x="100" y="107" width="20" height="7" rx="3" fill="#D49A5F"/>'
+  + '<g class="' + (mood === 'plead' ? 'tap' : 'down') + '"><rect x="93" y="84" width="6" height="28" rx="3" fill="#B97A45"/><rect x="84" y="76" width="24" height="13" rx="4" fill="#D49A5F"/></g>'
+  + '<ellipse cx="96" cy="109" rx="6" ry="4.5" fill="' + FUR + '"/>'
+  + '<path class="bang" d="M122 98l9 -8M126 108h12M112 92l2 -12M124 118l9 6" fill="none" stroke="#FFE08A" stroke-width="3.5"/></g>';
+
+const patch = (x, y, w, h, c) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '" stroke-width="1.5" stroke-dasharray="2.5 2"/>';
+/* 举起来的手臂（只画左边，右边镜像）：手腕上还挂着断开的手铐 */
+const armUp = '<path d="M174 122L155 92" fill="none" stroke-width="13"/><path d="M174 122L155 92" fill="none" stroke="' + FUR + '" stroke-width="8.5"/>'
+  + '<circle cx="153" cy="89" r="7.5" fill="' + FUR + '"/>'
+  + '<path d="M165 108L160.500 101" fill="none" stroke-width="16"/><path d="M165 108L160.500 101" fill="none" stroke="' + SILVER + '" stroke-width="11.500" stroke-linecap="butt"/>'
+  + '<path d="M168 109q4 6 1 13" fill="none" stroke="' + SILVER + '" stroke-width="5"/><path d="M168 109q4 6 1 13" fill="none" stroke-width="1.6" stroke-dasharray="2 2"/>';
+
+function cat(mood) {
+  const cls = mood === 'freed' ? 'hop' : mood === 'zen' ? 'float' : 'sob';
+  const ears = mood === 'plead'
+    ? '<path d="M172 84l-24 -2 14 -18z" fill="' + EAR + '"/><path d="M218 84l24 -2 -14 -18z" fill="' + EAR + '"/>'
+    : mood === 'freed'
+      ? '<path d="M174 76l-8 -27 23 12z" fill="' + EAR + '"/><path d="M216 76l8 -27 -23 12z" fill="' + EAR + '"/>'
+      : '<path d="M173 80l-17 -17 24 3z" fill="' + EAR + '"/><path d="M217 80l17 -17 -24 3z" fill="' + EAR + '"/>';
+  const body = '<path d="M168 142v-16q0 -12 14 -12h26q14 0 14 12v16z" fill="#8C93A8"/>' + patch(175, 121, 13, 11, '#F2B93B') + patch(203, 125, 10, 9, '#B9788F')
+    + (mood === 'freed' ? patch(190, 118, 9, 8, '#62C6F7') + '<path d="M214 119l5 5M219 119l-5 5" fill="none" stroke-width="1.6"/>' : '');
+  const head = '<circle cx="195" cy="92" r="29" fill="' + FUR + '"/><rect x="200" y="67" width="18" height="8" rx="4" fill="#F0C9A0" stroke-width="1.8" transform="rotate(24 209 71)"/>';
+  let face, extra = '', arms = '';
+  if (mood === 'plead') {
+    face = '<circle cx="184" cy="93" r="7" fill="#FFFFFF" stroke-width="2"/><circle cx="206" cy="93" r="7" fill="#FFFFFF" stroke-width="2"/>'
+      + '<path d="M175 83l12 -5M215 83l-12 -5M189 111q6 -5 12 0" fill="none"/>'
+      + '<g stroke="none"><circle cx="185" cy="95" r="4" fill="' + INK + '"/><circle cx="207" cy="95" r="4" fill="' + INK + '"/><circle cx="183.5" cy="93" r="1.6" fill="#FFFFFF"/><circle cx="205.5" cy="93" r="1.6" fill="#FFFFFF"/><ellipse cx="174" cy="104" rx="5" ry="3" fill="#B9A998" opacity="0.6"/></g>';
+    extra = '<path class="tear" d="M181 102q-4 7 0 10q4 -3 0 -10z" fill="#62C6F7" stroke-width="1.5"/><path class="tear t2" d="M209 103q-4 8 0 12q4 -4 0 -12z" fill="#62C6F7" stroke-width="1.5"/>';
+  } else if (mood === 'freed') {
+    face = '<path d="M177 95q7 -9 14 0M199 95q7 -9 14 0" fill="none"/><path d="M185 103h20q-2 11 -10 11q-8 0 -10 -11z" fill="#E8788A" stroke-width="2"/>'
+      + '<g stroke="none" fill="#FF9DB0" opacity="0.7"><ellipse cx="175" cy="103" rx="5" ry="3"/><ellipse cx="215" cy="103" rx="5" ry="3"/></g>';
+    arms = '<g class="wave">' + armUp + '</g><g transform="translate(390 0) scale(-1 1)"><g class="wave">' + armUp + '</g></g>';
+  } else {
+    face = '<path d="M178 93q6 4 12 0M200 93q6 4 12 0M189 106q6 4 12 0" fill="none"/>';
+    extra = '<g class="halo pop"><ellipse cx="195" cy="55" rx="20" ry="5.5" fill="none" stroke-width="6"/><ellipse cx="195" cy="55" rx="20" ry="5.5" fill="none" stroke="#FFD75A" stroke-width="3"/></g>';
+  }
+  return '<g class="' + cls + '">' + ears + arms + body + head + face + '</g>' + extra;
+}
+
+const dome = x => '<path d="M' + (x - 9) + ' 135V129Q' + (x - 9) + ' 122 ' + x + ' 122Q' + (x + 9) + ' 122 ' + (x + 9) + ' 129V135Z" fill="' + FUR + '" stroke-width="2"/>';
+const ring = x => '<path d="M' + (x - 15) + ' 135V129Q' + (x - 15) + ' 116 ' + x + ' 116Q' + (x + 15) + ' 116 ' + (x + 15) + ' 129V135Z" fill="' + SILVER + '" stroke-width="2.2"/>'
+  + '<path d="M' + (x - 11.5) + ' 127Q' + (x - 10.5) + ' 120 ' + (x - 4) + ' 119" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>';
+function hands(mood) {
+  const wrap = s => '<g transform="translate(195 135) scale(0.84) translate(-195 -135)">' + s + '</g>';
+  if (mood === 'plead' || mood === 'zen') return wrap('<path d="M190 126q5 7 10 0" fill="none" stroke="' + SILVER + '" stroke-width="5.5"/><path d="M190 126q5 7 10 0" fill="none" stroke-width="1.6" stroke-dasharray="2 2"/>' + ring(176) + ring(214) + dome(176) + dome(214));
+  return '';
+}
+const dock = '<rect x="128" y="142" width="134" height="60" rx="6" fill="#B97A45"/><path d="M146 150v48M244 150v48" fill="none" stroke-width="1.8" opacity="0.5"/><rect x="118" y="132" width="154" height="15" rx="6" fill="#D49A5F"/>';
+const plaque = '<rect x="160" y="158" width="70" height="28" rx="6" fill="#FFF7EA"/>';
+
+/* 被释放时飞走的钱 */
+const coin = (x, y, c) => '<g class="coin ' + c + '"><path d="M' + (x - 5) + ' ' + y + 'q-7 -6 -11 1q6 0 11 3zM' + (x + 5) + ' ' + y + 'q7 -6 11 1q-6 0 -11 3z" fill="#FFFFFF" stroke-width="1.5"/><circle cx="' + x + '" cy="' + y + '" r="6" fill="#F2B93B" stroke-width="2"/></g>';
+
+function exhibit(ex) {
+  const stand = '<rect x="312" y="160" width="52" height="40" rx="4" fill="#D49A5F"/><rect x="304" y="150" width="68" height="13" rx="5" fill="#E8B77C"/>';
+  let item, attrs = 'class="exhibit"';
+  if (ex && ex.type === 'photo' && ex.src) {
+    const id = 'sc-clip-' + (++uid);
+    attrs = 'class="exhibit" data-act="zoom" role="button" tabindex="0" aria-label="放大看证物照片"';
+    item = '<g transform="translate(338 150) scale(1.1) translate(-338 -150) rotate(-5 338 118)"><rect x="309" y="84" width="58" height="66" rx="4" fill="#FFFFFF"/>'
+      + '<clipPath id="' + id + '"><rect x="314" y="89" width="48" height="44"/></clipPath>'
+      + '<image href="' + esc(ex.src) + '" x="314" y="89" width="48" height="44" preserveAspectRatio="xMidYMid slice" clip-path="url(#' + id + ')"/>'
+      + '<rect x="314" y="89" width="48" height="44" fill="none" stroke-width="1.8"/><rect x="330" y="80" width="16" height="9" rx="2" fill="#F2B93B" stroke-width="1.8"/></g>';
+  } else {
+    const icon = ex && ICON_ART[ex.icon] ? ex.icon : 'box';
+    item = '<g transform="translate(316 106)">' + ICON_ART[icon] + '</g>';
+  }
+  return '<g transform="translate(-7 0)" ' + attrs + '>' + stand + item + '</g>';
+}
+const sparkles = photo => '<g fill="#FFE08A" transform="translate(-7 0)"><path class="twk" transform="translate(' + (photo ? '298 92' : '304 112') + ')" d="M0 -8L2 -2L8 0L2 2L0 8L-2 2L-8 0L-2 -2Z"/>'
+  + '<path class="twk k2" transform="translate(370 120)" d="M0 -6L1.5 -1.5L6 0L1.5 1.5L0 6L-1.5 1.5L-6 0L-1.5 -1.5Z"/>'
+  + '<path class="twk k3" transform="translate(' + (photo ? '376 82' : '350 100') + ')" d="M0 -5L1.3 -1.3L5 0L1.3 1.3L0 5L-1.3 1.3L-5 0L-1.3 -1.3Z"/></g>';
+
+const DEFAULT_BUBBLE = { plead: '法官大人，我就买这一次', freed: '我自由了！|（钱包也自由了。）', zen: ['刚好省钱了。', '放下了，|钱也留下了。', '我悟了，|不买也挺好。'] };
+/* 驳回时的三句话随机出一句：每次打开页面抽一次，页面重绘时不会跳来跳去 */
+const ZEN_PICK = Math.floor(Math.random() * 3);
+const defaultBubble = mood => { const v = DEFAULT_BUBBLE[mood]; return Array.isArray(v) ? v[ZEN_PICK % v.length] : v; };
+function splitLines(t) {
+  if (String(t).includes('|')) return String(t).split('|').slice(0, 2).map(x => Array.from(x.trim()).slice(0, 9).join(''));   // 竖线是手动指定的换行位置
+  const a = Array.from(String(t).trim()).slice(0, 14);
+  if (a.length <= 6) return [a.join('')];
+  let cut = -1;
+  a.forEach((ch, i) => { if (/[，。！？,.!?、\s]/.test(ch) && i >= 2 && i < a.length - 2 && (cut < 0 || Math.abs(i + 1 - a.length / 2) < Math.abs(cut - a.length / 2))) cut = i + 1; });
+  if (cut < 0) cut = Math.ceil(a.length / 2);
+  return [a.slice(0, cut).join('').trim(), a.slice(cut).join('').trim()];
+}
+function bubble(text) {
+  const d = 'M258 14H344A12 12 0 0 1 356 26V48A12 12 0 0 1 344 60H280L254 69L264 60H258A12 12 0 0 1 246 48V26A12 12 0 0 1 258 14Z';
+  const aside = t => /^[（(]/.test(t) ? ' font-size="10.5" font-weight="500"' : '';   // 括号里的话是小声嘀咕，字小一点
+  const lines = splitLines(text);
+  const spans = lines.length === 1 ? '<tspan x="301" y="42">' + esc(lines[0]) + '</tspan>' : '<tspan x="301" y="34">' + esc(lines[0]) + '</tspan><tspan x="301" y="' + (aside(lines[1]) ? 50 : 51) + '"' + aside(lines[1]) + '>' + esc(lines[1]) + '</tspan>';
+  return '<g transform="translate(-10 0)"><path transform="translate(0 3)" d="' + d + '" fill="' + INK + '"/><path d="' + d + '" fill="#FFFFFF" stroke="' + INK + '" stroke-width="2.5" stroke-linejoin="round"/>'
+    + '<text text-anchor="middle" font-family="\'Noto Sans SC\',sans-serif" font-size="12.5" font-weight="700" fill="' + INK + '">' + spans + '</text></g>';
+}
+
+function svg(o) {
+  o = o || {};
+  const mood = o.mood === 'freed' || o.mood === 'zen' ? o.mood : 'plead';
+  const photo = !!(o.exhibit && o.exhibit.type === 'photo' && o.exhibit.src);
+  const label = mood === 'freed' ? '被告被当庭释放，高兴地举起双手' : mood === 'zen' ? '被告放下了执念，一脸平静' : '被告戴着手铐，可怜巴巴地等着判决';
+  return '<svg class="scene' + (o.react ? ' react' : '') + (o._verdict ? ' verdict' : '') + '" viewBox="' + (o.compact ? '-28 10 446 226' : '0 0 390 236') + '" role="' + (photo ? 'group' : 'img') + '" aria-label="法庭：' + label + '"><g class="cam">' + backdrop
+    + '<g ' + STROKE + '>' + judge(mood) + (mood === 'freed' ? coin(150, 62, '') + coin(134, 46, 'c2') + coin(144, 80, 'c3') : '')
+    + cat(mood) + dock + hands(mood) + plaque + exhibit(o.exhibit) + '</g>' + sparkles(photo)
+    + '<text x="195" y="179" text-anchor="middle" font-family="\'ZCOOL KuaiLe\',sans-serif" font-size="18" fill="' + INK + '">被告席</text>'
+    + '<text x="331" y="187" text-anchor="middle" font-family="\'ZCOOL KuaiLe\',sans-serif" font-size="15" fill="' + INK + '">证物</text>'
+    + bubble(o.bubble || defaultBubble(mood)) + '</g>' + (o.react ? '<rect class="flash" x="-60" y="0" width="510" height="236" fill="#FFFFFF"/>' : '') + '</svg>';
+}
+/* 宣判过场：镜头推到法官，敲两下法槌。返回过场要播多久（毫秒）；设备要求减少动效时不播，返回 0。
+   播完后由页面再调一次 render 画出判决后的样子。 */
+const VERDICT_MS = 2000;
+function verdict(el, o) {
+  let reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (!el || reduce) return 0;
+  el.innerHTML = svg({ mood: 'plead', exhibit: o && o.exhibit, compact: o && o.compact, _verdict: true });
+  return VERDICT_MS;
+}
+/* 海报用的静态画面：一张能直接当图片用的 SVG（不带文字和证物照片，这两样由海报自己用画布补上，
+   因为当作图片渲染的 SVG 用不了网页字体，也读不了外部图片）。坐标都是场景坐标。 */
+const STILL_CSS = '.tap{transform-origin:96px 110px;transform:rotate(-12deg)}.down{transform-origin:96px 110px;transform:rotate(38deg)}.bang{opacity:0}';
+function still(o) {
+  o = o || {};
+  const mood = o.mood === 'freed' || o.mood === 'zen' ? o.mood : 'plead', ex = o.exhibit || {};
+  const photo = !!(ex.type === 'photo' && ex.src);
+  const s = svg({ mood, exhibit: ex, bubble: o.bubble }).replace(/<text[\s\S]*?<\/text>/g, '').replace(/<image[^>]*\/>/g, '')
+    .replace(/^<svg[^>]*>/, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 10 390 216" width="1170" height="648"><style>' + STILL_CSS + '</style>');
+  const labels = [{ t: '被告席', x: 195, y: 179, s: 18, d: 1 }, { t: '证物', x: 331, y: 187, s: 15, d: 1 }];
+  if (!photo && !(ex.icon && ex.icon !== 'box' && ICON_ART[ex.icon])) labels.push({ t: '?', x: 331, y: 145, s: 19, d: 1, fill: '#FFFFFF' });
+  const lines = splitLines(o.bubble || defaultBubble(mood)), aside = t => /^[（(]/.test(t);
+  if (lines.length === 1) labels.push({ t: lines[0], x: 291, y: 42, s: 12.5, w: 700 });
+  else { labels.push({ t: lines[0], x: 291, y: 34, s: 12.5, w: 700 }); labels.push(aside(lines[1]) ? { t: lines[1], x: 291, y: 50, s: 10.5, w: 500 } : { t: lines[1], x: 291, y: 51, s: 12.5, w: 700 }); }
+  return { svg: s, labels, photo: photo ? ex.src : null, view: [0, 10, 390, 216] };
+}
+return { render(el, o) { if (el) el.innerHTML = svg(o); }, verdict, svg, still, ICONS, guessIcon, iconSVG };
+})();
+
+</script>
+<script>
+/* 二维码：字节模式、纠错等级 M、版本 1–10（最多 213 个字节，放一条链接足够）。
+   QR(text) 返回 {size, data}，data[y][x] 为 true 表示黑格；放不下时返回 null。 */
+window.QR = (() => {
+'use strict';
+const EC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], NB = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5], TOT = [0, 26, 44, 70, 100, 134, 172, 196, 242, 292, 346];
+const ALIGN = [0, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; }
+for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+const mul = (a, b) => a && b ? EXP[LOG[a] + LOG[b]] : 0;
+function rsGen(n) { let g = [1]; for (let i = 0; i < n; i++) { const ng = new Array(g.length + 1).fill(0); for (let j = 0; j < g.length; j++) { ng[j] ^= g[j]; ng[j + 1] ^= mul(g[j], EXP[i]); } g = ng; } return g; }
+function rsRem(data, g) { const n = g.length - 1, r = new Array(n).fill(0); for (const b of data) { const f = b ^ r.shift(); r.push(0); for (let i = 0; i < n; i++) r[i] ^= mul(g[i + 1], f); } return r; }
+
+function codewords(bytes, v) {
+  const dataLen = TOT[v] - EC[v] * NB[v], bits = [];
+  const put = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push(val >>> i & 1); };
+  put(4, 4); put(bytes.length, v < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
+  put(0, Math.min(4, dataLen * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const data = []; for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+  for (let p = 0xEC; data.length < dataLen; p ^= 0xEC ^ 0x11) data.push(p);
+  const nb = NB[v], short = Math.floor(dataLen / nb), longs = dataLen % nb, g = rsGen(EC[v]), blocks = [], ecs = [];
+  for (let b = 0, k = 0; b < nb; b++) { const len = short + (b >= nb - longs ? 1 : 0), d = data.slice(k, k + len); k += len; blocks.push(d); ecs.push(rsRem(d, g)); }
+  const out = [];
+  for (let i = 0; i <= short; i++) blocks.forEach(d => { if (i < d.length) out.push(d[i]); });
+  for (let i = 0; i < EC[v]; i++) ecs.forEach(e => out.push(e[i]));
+  return out;
+}
+const MASKS = [(x, y) => (x + y) % 2 === 0, (x, y) => y % 2 === 0, (x, y) => x % 3 === 0, (x, y) => (x + y) % 3 === 0, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0,
+  (x, y) => x * y % 2 + x * y % 3 === 0, (x, y) => (x * y % 2 + x * y % 3) % 2 === 0, (x, y) => ((x + y) % 2 + x * y % 3) % 2 === 0];
+
+function build(cw, v, mask) {
+  const n = 17 + 4 * v, m = [], f = [];
+  for (let y = 0; y < n; y++) { m.push(new Array(n).fill(false)); f.push(new Array(n).fill(false)); }
+  const set = (x, y, on) => { if (x >= 0 && y >= 0 && x < n && y < n) { m[y][x] = !!on; f[y][x] = true; } };
+  const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)); set(cx + dx, cy + dy, d !== 2 && d !== 4); } };
+  for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  finder(3, 3); finder(n - 4, 3); finder(3, n - 4);
+  const al = ALIGN[v];
+  al.forEach((cy, i) => al.forEach((cx, j) => { if ((i === 0 && j === 0) || (i === 0 && j === al.length - 1) || (i === al.length - 1 && j === 0)) return;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }));
+  const format = () => { let rem = mask; for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    const bits = (mask << 10 | rem) ^ 0x5412, b = i => bits >>> i & 1;
+    for (let i = 0; i <= 5; i++) set(8, i, b(i)); set(8, 7, b(6)); set(8, 8, b(7)); set(7, 8, b(8));
+    for (let i = 9; i < 15; i++) set(14 - i, 8, b(i));
+    for (let i = 0; i < 8; i++) set(n - 1 - i, 8, b(i));
+    for (let i = 8; i < 15; i++) set(8, n - 15 + i, b(i));
+    set(8, n - 8, true); };
+  format();
+  if (v >= 7) { let rem = v; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+    const bits = v << 12 | rem; for (let i = 0; i < 18; i++) { const a = n - 11 + i % 3, b = Math.floor(i / 3), on = bits >>> i & 1; set(a, b, on); set(b, a, on); } }
+  let i = 0;
+  for (let right = n - 1; right >= 1; right -= 2) { if (right === 6) right = 5;
+    for (let vert = 0; vert < n; vert++) for (let j = 0; j < 2; j++) { const x = right - j, up = ((right + 1) & 2) === 0, y = up ? n - 1 - vert : vert;
+      if (!f[y][x] && i < cw.length * 8) { m[y][x] = (cw[i >>> 3] >>> (7 - (i & 7)) & 1) === 1; i++; } } }
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!f[y][x] && MASKS[mask](x, y)) m[y][x] = !m[y][x];
+  return m;
+}
+function penalty(m) {
+  const n = m.length; let p = 0, dark = 0;
+  for (let a = 0; a < n; a++) for (let dir = 0; dir < 2; dir++) { let run = 1;
+    for (let b = 1; b <= n; b++) { const cur = b < n ? (dir ? m[b][a] : m[a][b]) : null, prev = dir ? m[b - 1][a] : m[a][b - 1];
+      if (cur === prev) run++; else { if (run >= 5) p += run - 2; run = 1; } } }
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { if (m[y][x]) dark++; if (x < n - 1 && y < n - 1 && m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1]) p += 3; }
+  return p + Math.floor(Math.abs(dark * 20 / (n * n) - 10)) * 10;
+}
+return text => {
+  let bytes; try { bytes = Array.from(new TextEncoder().encode(String(text))); } catch (e) { return null; }
+  let v = 0; for (let k = 1; k <= 10; k++) if (4 + (k < 10 ? 8 : 16) + bytes.length * 8 <= (TOT[k] - EC[k] * NB[k]) * 8) { v = k; break; }
+  if (!v) return null;
+  const cw = codewords(bytes, v); let best = null, bp = Infinity;
+  for (let k = 0; k < 8; k++) { const m = build(cw, v, k), p = penalty(m); if (p < bp) { bp = p; best = m; } }
+  return { size: best.length, data: best };
+};
+})();
+
+/* 分享海报：在浏览器里用画布画一张 1080 宽的图，不经过服务器。
+   Poster.make({case, tally, url, price}) → Promise<canvas> */
+window.Poster = (() => {
+'use strict';
+const INK = '#1B2744', PAPER = '#FFF7EA', PLUM = '#7A3E86', GOLD = '#F2B93B', YES = '#2F6BE0', NO = '#C2303A', TAN = '#EAD8B6', MUTED = '#6B6F82';
+const DISP = '"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif', BODY = '"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+const W = 1080, M = 56, CW = W - 2 * M, MIN_H = 1440;
+const font = (size, weight, disp) => (disp ? '400 ' : (weight || 400) + ' ') + size + 'px ' + (disp ? DISP : BODY);
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('img')); i.src = src; });
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+/* 先把要用到的字都让浏览器备好：网页字体是按字分包的，没在页面上出现过的字要现下载 */
+async function fonts(dispText, bodyText) {
+  try {
+    if (!document.fonts || !document.fonts.load) return;
+    await Promise.race([Promise.all([
+      document.fonts.load('400 40px "ZCOOL KuaiLe"', dispText),
+      document.fonts.load('400 40px "Noto Sans SC"', bodyText), document.fonts.load('500 40px "Noto Sans SC"', bodyText), document.fonts.load('700 40px "Noto Sans SC"', bodyText)
+    ]), wait(4000)]);
+  } catch (e) {}
+}
+function rr(ctx, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+/* 厚底卡片：先画一块往下错开的深色底，再画本体 */
+function slab(ctx, x, y, w, h, r, fill, drop, line) {
+  ctx.fillStyle = INK; rr(ctx, x, y + drop, w, h, r); ctx.fill();
+  ctx.fillStyle = fill; rr(ctx, x, y, w, h, r); ctx.fill();
+  ctx.lineWidth = line; ctx.strokeStyle = INK; ctx.stroke();
+}
+const NO_START = /[，。！？、；：）》」』”’,.!?;:)\]]/;
+/* 按宽度折行；超过 maxLines 时最后一行末尾换成省略号。行首不放标点。 */
+function wrap(ctx, text, maxW, maxLines) {
+  const chars = Array.from(String(text).replace(/\s+/g, ' ').trim()), lines = []; let cur = '';
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    if (cur && ctx.measureText(cur + ch).width > maxW && !NO_START.test(ch)) { lines.push(cur); cur = ch === ' ' ? '' : ch; } else cur += ch;
+  }
+  if (cur) lines.push(cur);
+  if (lines.length > maxLines) { lines.length = maxLines; let l = lines[maxLines - 1]; while (l && ctx.measureText(l + '…').width > maxW) l = Array.from(l).slice(0, -1).join(''); lines[maxLines - 1] = l + '…'; }
+  return lines;
+}
+function clipText(ctx, t, maxW) { if (ctx.measureText(t).width <= maxW) return t; let a = Array.from(t); while (a.length && ctx.measureText(a.join('') + '…').width > maxW) a.pop(); return a.join('') + '…'; }
+
+async function drawScene(ctx, o) {
+  const st = window.Scene.still(o), k = W / st.view[2], oy = st.view[1], h = Math.round(st.view[3] * k);
+  const img = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(st.svg));
+  const bg = ctx.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#3B2147'); bg.addColorStop(1, '#6A3B6E'); ctx.fillStyle = bg; ctx.fillRect(0, 0, W, h);   // 墙面，和页面上的一样
+  ctx.drawImage(img, 0, 0, W, h);
+  if (st.photo) {
+    try {
+      const ph = await loadImg(st.photo), x = 314, y = 89, w = 48, hh = 44;
+      ctx.save(); ctx.scale(k, k); ctx.translate(0, -oy);
+      ctx.translate(-7, 0); ctx.translate(338, 150); ctx.scale(1.1, 1.1); ctx.translate(-338, -150); ctx.translate(338, 118); ctx.rotate(-5 * Math.PI / 180); ctx.translate(-338, -118);
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, hh); ctx.clip();
+      const s = Math.max(w / ph.naturalWidth, hh / ph.naturalHeight), dw = ph.naturalWidth * s, dh = ph.naturalHeight * s;
+      ctx.drawImage(ph, x + (w - dw) / 2, y + (hh - dh) / 2, dw, dh); ctx.restore();
+      ctx.lineWidth = 1.8; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.strokeRect(x, y, w, hh);
+      ctx.restore();
+    } catch (e) {}
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  st.labels.forEach(l => { ctx.font = font(l.s * k, l.w, l.d); ctx.fillStyle = l.fill || INK; ctx.fillText(l.t, l.x * k, (l.y - oy) * k); });
+  ctx.fillStyle = '#2A1733'; ctx.fillRect(0, h - 1, W, 29);   // 地板往下接一小条，波浪切在这里，不压到聚光灯的光斑
+  return h + 28;
+}
+function drawQR(ctx, text, x, y, size) {
+  const q = window.QR ? window.QR(text) : null; if (!q) return false;
+  const cell = Math.floor(size / q.size), off = Math.floor((size - cell * q.size) / 2);
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x, y, size, size); ctx.fillStyle = INK;
+  for (let r = 0; r < q.size; r++) for (let c = 0; c < q.size; c++) if (q.data[r][c]) ctx.fillRect(x + off + c * cell, y + off + r * cell, cell, cell);
+  return true;
+}
+function drawVS(ctx, t, y) {
+  const n = t.yes + t.no, h = 132, x = M, w = CW, p = n ? Math.max(.25, Math.min(.75, t.yes / n)) : .5, cut = x + w * p, sl = 26;
+  ctx.fillStyle = INK; rr(ctx, x, y + 9, w, h, 28); ctx.fill();
+  ctx.save(); rr(ctx, x, y, w, h, 28); ctx.clip();
+  ctx.fillStyle = NO; ctx.fillRect(x, y, w, h);
+  ctx.fillStyle = YES; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(cut + sl, y); ctx.lineTo(cut - sl, y + h); ctx.lineTo(x, y + h); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(cut + sl + 3, y - 6); ctx.lineTo(cut - sl - 3, y + h + 6); ctx.stroke();
+  ctx.restore();
+  rr(ctx, x, y, w, h, 28); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left'; ctx.font = font(84, 0, 1); ctx.fillText(String(t.yes), x + 36, y + h / 2 + 4);
+  const nw = ctx.measureText(String(t.yes)).width; ctx.font = font(40, 0, 1); ctx.fillText('准了', x + 36 + nw + 16, y + h / 2 + 10);
+  ctx.textAlign = 'right'; ctx.font = font(84, 0, 1); ctx.fillText(String(t.no), x + w - 36, y + h / 2 + 4);
+  const mw = ctx.measureText(String(t.no)).width; ctx.font = font(40, 0, 1); ctx.fillText('驳回', x + w - 36 - mw - 16, y + h / 2 + 10);
+  const bx = cut + sl - 4, by = y + 4;
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(bx, by + 5, 40, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(bx, by, 40, 0, Math.PI * 2); ctx.fill(); ctx.lineWidth = 5; ctx.stroke();
+  ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.font = font(36, 0, 1); ctx.fillText('VS', bx, by + 3);
+  ctx.textBaseline = 'alphabetic';
+  return h + 9;
+}
+
+async function make(o) {
+  const c = o.case, t = o.tally || { yes: 0, no: 0 }, n = t.yes + t.no, closed = !!c.closed;
+  const title = c.owner + '想买' + c.item, meta = '第 ' + c.id + ' 号案 · 被告：' + c.owner;
+  const line2 = closed ? '本案已结，来看完整判决' : '来当陪审员，判个准了还是驳回';
+  const link = String(o.url || '').replace(/^https?:\/\//, '');
+  await fonts('你还是剁手吧被告席证物?VS准了驳回本案已结目前战况最终判决长按识别二维码打开链接还没有人表态，等你投第一票0123456789' + title,
+    meta + line2 + link + '涉案金额辩护词替代品：共位陪审员表态…' + (o.price || '') + (c.reason || '') + (c.alt || '') + '法官大人，我就买这一次我自由了！（钱包也自由了。）刚好省钱了。放下了，钱也留下了。我悟了，不买也挺好。');
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = 2600;
+  const ctx = cv.getContext('2d'); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, cv.height);
+
+  /* 法庭 */
+  const mood = t.yes > t.no ? 'freed' : t.no > t.yes ? 'zen' : 'plead';
+  const ex = c.img ? { type: 'photo', src: c.img } : { type: 'icon', icon: c.icon || 'box' };
+  const sh = await drawScene(ctx, { mood, exhibit: ex });
+  /* 下边缘的小波浪：和手机网页上同一个波形（40×20 的一格，一上一下两段圆弧），按海报的比例放大，一排正好 12 格 */
+  { const tile = W / 12, k = tile / 40, wave = new Path2D('M0 3.82A11.18 11.18 0 0 1 10 10A11.18 11.18 0 0 0 30 10A11.18 11.18 0 0 1 40 3.82V20.5H0Z');
+    ctx.fillStyle = PAPER; for (let i = 0; i < 12; i++) { ctx.save(); ctx.translate(i * tile, sh - tile / 2); ctx.scale(k, k); ctx.fill(wave); ctx.restore(); } }
+  /* 左上角的站名 */
+  ctx.font = font(40, 0, 1); const bw = ctx.measureText('你还是剁手吧').width + 56;
+  slab(ctx, 36, 34, bw, 72, 36, '#FFFFFF', 7, 5);
+  ctx.fillStyle = PLUM; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('你还是剁手吧', 64, 72); ctx.textBaseline = 'alphabetic';
+
+  /* 案情 */
+  let y = sh + 84;
+  ctx.font = font(30, 500); ctx.fillStyle = MUTED; ctx.textAlign = 'left'; ctx.fillText(clipText(ctx, meta, closed ? CW - 270 : CW), M, y);
+  if (closed) {
+    ctx.save(); ctx.translate(W - M - 122, y - 14); ctx.rotate(-6 * Math.PI / 180);
+    ctx.strokeStyle = NO; ctx.lineWidth = 3; rr(ctx, -124, -44, 248, 88, 14); ctx.stroke(); ctx.lineWidth = 5; rr(ctx, -114, -34, 228, 68, 9); ctx.stroke();
+    ctx.fillStyle = NO; ctx.font = font(44, 0, 1); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('本案已结', 0, 3); ctx.restore(); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  }
+  let size = 54, lines = [];
+  for (const s of [100, 88, 76, 64, 54]) { ctx.font = font(s, 0, 1); lines = wrap(ctx, title, CW, 9); size = s; if (lines.length <= 2) break; }
+  ctx.font = font(size, 0, 1); lines = wrap(ctx, title, CW, 2);
+  ctx.fillStyle = PLUM; y += closed ? 50 : 24;
+  lines.forEach(l => { y += size * 1.16; ctx.fillText(l, M, y - size * .14); });
+  if (o.price) {
+    y += 34; ctx.font = font(34, 700); const t2 = '涉案金额 ' + o.price, pw = Math.min(CW, ctx.measureText(t2).width + 52);
+    ctx.fillStyle = GOLD; rr(ctx, M, y, pw, 64, 32); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.fillStyle = INK; ctx.textBaseline = 'middle'; ctx.fillText(clipText(ctx, t2, pw - 48), M + 26, y + 33); ctx.textBaseline = 'alphabetic'; y += 64;
+  }
+  if (c.reason) {
+    y += 40; ctx.font = font(36, 500); const rl = wrap(ctx, c.reason, CW - 40, 3), top = y;
+    ctx.fillStyle = PLUM; ctx.font = font(28, 700); ctx.fillText('辩护词', M + 40, y + 26); y += 44;
+    ctx.fillStyle = INK; ctx.font = font(36, 500); rl.forEach(l => { y += 54; ctx.fillText(l, M + 40, y - 12); });
+    ctx.fillStyle = GOLD; rr(ctx, M, top, 12, y - top, 6); ctx.fill();
+  }
+  if (c.alt && c.alt !== '无') { y += 46; ctx.font = font(30, 500); ctx.fillStyle = MUTED; ctx.fillText(clipText(ctx, '替代品：' + c.alt, CW), M, y); }
+
+  /* 战况 */
+  y += 92; ctx.font = font(44, 0, 1); ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(closed ? '最终判决' : '目前战况', M, y);
+  if (n) { const hw = ctx.measureText(closed ? '最终判决' : '目前战况').width; ctx.font = font(28, 500); ctx.fillStyle = MUTED; ctx.fillText('共 ' + n + ' 位陪审员表态', M + hw + 24, y - 3); }   // 写在标题后面，不和右上方的 VS 徽章抢位置
+  y += 30;
+  if (n) y += drawVS(ctx, t, y);
+  else {
+    ctx.fillStyle = '#FFFFFF'; rr(ctx, M, y, CW, 132, 28); ctx.fill(); ctx.setLineDash([16, 12]); ctx.lineWidth = 5; ctx.strokeStyle = TAN; ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = PLUM; ctx.font = font(42, 0, 1); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(closed ? '没有人表态' : '还没有人表态，等你投第一票', W / 2, y + 68); ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; y += 132;
+  }
+
+  /* 二维码 */
+  const qh = 252, H = Math.max(MIN_H, y + 64 + qh + 10 + M), qy = H - M - 10 - qh;
+  slab(ctx, M, qy, CW, qh, 30, '#FFFFFF', 10, 5);
+  const hasQR = drawQR(ctx, o.url, M + 30, qy + 30, 192), tx = hasQR ? M + 30 + 192 + 36 : M + 40, tw = W - M - 30 - tx;
+  ctx.textAlign = 'left'; ctx.fillStyle = PLUM; ctx.font = font(58, 0, 1); ctx.fillText(hasQR ? '长按识别二维码' : '打开链接', tx, qy + 96);
+  ctx.fillStyle = INK; ctx.font = font(34, 700); ctx.fillText(clipText(ctx, line2, tw), tx, qy + 156);
+  ctx.fillStyle = MUTED; ctx.font = font(26, 500); ctx.fillText(clipText(ctx, link, tw), tx, qy + 206);
+
+  const out = document.createElement('canvas'); out.width = W; out.height = H; out.getContext('2d').drawImage(cv, 0, 0);
+  return out;
+}
+return { make };
+})();
+
+</script>
+<script>
+(() => {
+'use strict';
+
+/* ───────────── 配置 ───────────── */
+const API = typeof window.JG_API==='string' ? window.JG_API : null;   // 部署后由服务器写入；没有就是本机预览
+const PREVIEW = !API;
+const L = {owner:12, name:12, item:20, reason:100, alt:40, msg:100, note:100, notes:5, votes:500, rate:15};
+const CURS = {EUR:{sym:'€',name:'欧元'},CNY:{sym:'¥',name:'人民币'},USD:{sym:'$',name:'美元'},JPY:{sym:'JP¥',name:'日元'},HKD:{sym:'HK$',name:'港币'}};
+const ANON = '匿名陪审员';
+const SC = window.Scene || null;
+
+/* ───────────── 小工具 ───────────── */
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const len = s => Array.from(String(s||'')).length;                                 // 按字符（码点）数
+const cut = (s,n) => Array.from(String(s||'')).slice(0,n).join('');
+const clip = (s,n) => cut(String(s||'').trim(),n).trim();
+const rnd = (n,abc) => { const a=new Uint32Array(n); try{ crypto.getRandomValues(a); }catch(e){ for(let i=0;i<n;i++) a[i]=Math.floor(Math.random()*4294967296); } let s=''; for(let i=0;i<n;i++) s+=abc[a[i]%abc.length]; return s; };
+const LOW = 'abcdefghijklmnopqrstuvwxyz0123456789', KEYS = LOW+'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const isImg = s => typeof s==='string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+const showImg = s => isImg(s) || (typeof s==='string' && /^\/api\/cases\/[a-z0-9]{6}\/img$/.test(s));   // 显示用：服务器版的照片是接口地址；上传仍只收 data URL
+/* 金额照被告填的样子显示：12,13 就显示 12,13，12.13 就显示 12.13，不加千分位。
+   priceText 是填写时的原样；没有它（更早的数据）就用数字 price。 */
+const PRICE_RE = /^\d{1,10}([.,]\d{1,2})?$/;
+const fmtPrice = (p,cur,txt) => { const c=CURS[cur]||CURS.EUR;
+  if(typeof txt==='string'&&PRICE_RE.test(txt)) return c.sym+txt;
+  if(p==null||!isFinite(p)) return '';
+  return c.sym+String(Math.round(p*100)/100); };
+const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const SVGI = {
+  cam:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+  gavel:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6M11 7l6 6M12.5 5.5l-5 5 6 6 5-5zM9.5 13.5L3 20M3 21h10"/></svg>'
+};
+
+/* 本地存储：读写都包在 try/catch 里，浏览器不让存时退回内存 */
+const mem = {};
+const LSOK = (() => { try{ localStorage.setItem('jg:t','1'); localStorage.removeItem('jg:t'); return true; }catch(e){ return false; } })();
+const ls = {
+  get(k,d){ try{ const v=LSOK?localStorage.getItem(k):(k in mem?mem[k]:null); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ const s=JSON.stringify(v); if(!LSOK){ mem[k]=s; return true; } try{ localStorage.setItem(k,s); return true; }catch(e){ return false; } },   // 返回 false：存储空间满了
+  del(k){ delete mem[k]; try{ if(LSOK) localStorage.removeItem(k); }catch(e){} }
+};
+let CID = ls.get('jg:cid',null); if(typeof CID!=='string'||!/^[a-z0-9]{16}$/.test(CID)){ CID=rnd(16,LOW); ls.set('jg:cid',CID); }
+
+/* 这台设备上的被告身份：jg:mine = {案号: 被告密钥}；jg:minfo 记着案子的名字，首页列表用 */
+const mineAll = () => { const m=ls.get('jg:mine',{}); return m&&typeof m==='object'?m:{}; };
+const asVisitor = id => PREVIEW && !!ls.get('jg:actv',{})[id];          // 预览版：被告暂时以陪审员身份试玩
+const keyFor = id => asVisitor(id) ? null : (mineAll()[id]||null);
+const setMine = (id,key) => { const m=mineAll(); if(key) m[id]=key; else delete m[id]; ls.set('jg:mine',m); };
+const setInfo = (id,c) => { const a=ls.get('jg:minfo',{}); a[id]={item:c.item,owner:c.owner,closed:!!c.closed,at:c.createdAt||Date.now()}; ls.set('jg:minfo',a); };
+
+/* ───────────── 数据层 ─────────────
+   页面只通过 Store 的这几个方法读写：createCase / getCase / vote / addNote / closeCase / deleteCase。
+   LocalStore 把数据放在这台设备上（预览版），并按服务器同样的规则决定谁能看到什么；ApiStore 调服务器接口。 */
+function cleanCase(d){
+  const c={owner:clip(d.owner,L.owner), item:clip(d.item,L.item), reason:clip(d.reason,L.reason), alt:clip(d.alt,L.alt)||'无',
+    cur:CURS[d.cur]?d.cur:'EUR', price:(typeof d.price==='number'&&isFinite(d.price)&&d.price>=0&&d.price<1e10)?Math.round(d.price*100)/100:null,
+    priceText:(typeof d.priceText==='string'&&PRICE_RE.test(d.priceText))?d.priceText:null,
+    icon:String(d.icon||'box').slice(0,24), img:isImg(d.img)?d.img:null};
+  if(!c.owner||!c.item) return null;
+  return c;
+}
+const LocalStore = {
+  _cases(){ return ls.get('jg:cases',{}); },
+  _votes(id){ return ls.get('jg:v:'+id,[]); },
+  _own(id,c){ const k=keyFor(id); return !!k && k===c.ownerKey; },
+  async createCase(d){
+    const c=cleanCase(d); if(!c) return {error:'bad'};
+    const all=this._cases(); let id; do{ id=rnd(6,LOW); }while(all[id]);
+    const key=rnd(24,KEYS), img=c.img; delete c.img;
+    if(img && !ls.set('jg:img:'+id,img)) return {error:'quota'};
+    all[id]=Object.assign({id,ownerKey:key,hasImg:!!img,closed:false,createdAt:Date.now()},c);
+    if(!ls.set('jg:cases',all)){ ls.del('jg:img:'+id); return {error:'quota'}; }
+    return {id,key};
+  },
+  async getCase(id){
+    const c=this._cases()[id]; if(!c) return null;
+    const own=this._own(id,c), vs=this._votes(id), mv=vs.find(v=>v.by===CID)||null;
+    const pub=v => ({id:v.id,verdict:v.verdict,name:v.name||'',msg:v.msg||'',notes:(v.notes||[]).map(n=>({msg:n.msg,at:n.at})),at:v.at,mine:v.by===CID});
+    const visible = own || !!mv || !!c.closed;     // 被告随时能看；陪审员投完票、或者结案后，都能看到判决
+    const tally = visible ? {yes:vs.filter(v=>v.verdict==='yes').length,no:vs.filter(v=>v.verdict==='no').length} : null;
+    return {case:{id:c.id,owner:c.owner,item:c.item,price:c.price,priceText:c.priceText||null,cur:c.cur,reason:c.reason,alt:c.alt,icon:c.icon,img:c.hasImg?ls.get('jg:img:'+id,null):null,public:true,closed:!!c.closed,createdAt:c.createdAt},
+      mine:own, myVote:mv?pub(mv):null, tally, votes:visible?vs.map(pub):null, visible};
+  },
+  async vote(id,d){
+    const c=this._cases()[id]; if(!c) return {error:'missing'};
+    if(c.closed) return {error:'closed'};
+    const vs=this._votes(id); if(vs.some(v=>v.by===CID)) return {error:'voted'};
+    if(vs.length>=L.votes) return {error:'full'};
+    if(d.verdict!=='yes'&&d.verdict!=='no') return {error:'bad'};
+    const hr=Date.now()-3600e3; if(vs.filter(v=>v.at>hr).length>=L.rate) return {error:'rate'};   // 预览版里这台设备就是「同一个 IP」
+    let name=clip(d.name,L.name); if(name===ANON) name='';
+    vs.push({id:rnd(10,LOW),by:CID,verdict:d.verdict,name,msg:clip(d.msg,L.msg),notes:[],at:Date.now()});
+    if(!ls.set('jg:v:'+id,vs)) return {error:'quota'};
+    return {ok:true};
+  },
+  async addNote(id,d){
+    const c=this._cases()[id]; if(!c) return {error:'missing'};
+    if(c.closed) return {error:'closed'};
+    const vs=this._votes(id), v=vs.find(x=>x.by===CID); if(!v) return {error:'novote'};
+    const msg=clip(d.msg,L.note); if(!msg) return {error:'empty'};
+    v.notes=v.notes||[]; if(v.notes.length>=L.notes) return {error:'limit'};
+    v.notes.push({msg,at:Date.now()});
+    if(!ls.set('jg:v:'+id,vs)) return {error:'quota'};
+    return {ok:true};
+  },
+  async closeCase(id){ const all=this._cases(), c=all[id]; if(!c) return {error:'missing'}; if(!this._own(id,c)) return {error:'forbidden'};
+    c.closed=true; ls.set('jg:cases',all); return {ok:true}; },
+  async deleteCase(id){ const all=this._cases(), c=all[id]; if(!c) return {error:'missing'}; if(mineAll()[id]!==c.ownerKey) return {error:'forbidden'};
+    delete all[id]; ls.set('jg:cases',all); ls.del('jg:v:'+id); ls.del('jg:img:'+id); return {ok:true}; }
+};
+async function call(method,path,body,id){
+  const h={'content-type':'application/json','x-visitor':CID}, k=id&&keyFor(id); if(k) h['x-owner-key']=k;
+  const res=await fetch(API+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
+  let data=null; try{ data=await res.json(); }catch(e){}
+  if(!data){ if(res.status===429) return {error:'rate'}; throw new Error('http '+res.status); }
+  if(res.status===429&&!data.error) data.error='rate';
+  return data;
+}
+const ApiStore = {
+  createCase:d => call('POST','/cases',d),
+  async getCase(id){ const r=await call('GET','/cases/'+id,null,id); return r&&r.case&&!r.error ? r : null; },
+  vote:(id,d) => call('POST','/cases/'+id+'/votes',d,id),
+  addNote:(id,d) => call('POST','/cases/'+id+'/notes',d,id),
+  closeCase:id => call('POST','/cases/'+id+'/close',null,id),
+  deleteCase:id => call('POST','/cases/'+id+'/delete',null,id)
+};
+const Store = API ? ApiStore : LocalStore;
+
+const ERR = {
+  voted:'你已经投过票了，一人只能投一票。', closed:'本案已结，不能再投票或追加意见了。', full:'这个案子的陪审员已经满 '+L.votes+' 位了，不能再投票。',
+  rate:'投票太频繁，稍后再试', limit:'追加意见最多 '+L.notes+' 次，已经用完了。', empty:'先写点什么再追加。', novote:'投过票才能追加意见。',
+  forbidden:'只有被告本人能这样做。', missing:'没找到这个案子。', bad:'有内容没填对，检查一下再试。',
+  quota:'这台设备的存储空间不够了，存不下这些内容。换一张小一点的照片，或者改用图标再试。', net:'网络出了点问题，再试一次。'
+};
+
+/* ───────────── 状态 ───────────── */
+let S = {route:{name:'home'}, form:null, vote:{name:'',msg:''}, note:'', msg:'', busy:false, confirm:null, copied:'', claim:'', justVoted:null, vsKey:'', delId:null, poster:false, wxguide:false};
+let D = {g:null, missing:false, neterr:false};
+let CLAIM = null;     // 管理链接带来的被告密钥 {id,key}
+
+const isOwner = () => !!(D.g && D.g.mine);
+const shareURL = id => PREVIEW ? location.href.split('#')[0]+'#/c/'+id : location.origin+'/c/'+id;
+const mgmtURL = id => { const k=mineAll()[id]; if(!k) return ''; return PREVIEW ? location.href.split('#')[0]+'#/c/'+id+'&owner='+k : location.origin+'/c/'+id+'#owner='+k; };
+function newForm(){ return {owner:ls.get('jg:name',''),item:'',price:'',cur:ls.get('jg:cur','EUR'),reason:'',alt:'',icon:'box',manual:false,img:null,imgBusy:false,exMode:'icon'}; }
+const iconName = id => { const i=SC&&SC.ICONS&&SC.ICONS.find(x=>x.id===id); return i?i.name:'神秘盒子'; };
+const guess = item => { try{ return (SC&&SC.guessIcon&&SC.guessIcon(item))||'box'; }catch(e){ return 'box'; } };
+const iconSVG = (id,size) => { try{ return SC&&SC.iconSVG ? SC.iconSVG(id,size) : ''; }catch(e){ return ''; } };
+
+/* ───────────── 视图：共用片段 ───────────── */
+const tag = '<span class="tag">选填</span>';
+const cnt = (id,v,max) => '<span class="cnt" id="n-'+id+'" aria-hidden="true">'+len(v)+'/'+max+'</span>';
+const siteFoot = () => '<nav class="sitefoot" aria-label="网站信息"><button class="link small" data-act="home">首页</button><button class="link small" data-act="about">玩法说明</button><button class="link small" data-act="privacy">隐私政策</button></nav>';
+const msgHTML = () => S.msg ? '<p class="note bad" role="alert">'+esc(S.msg)+'</p>' : '';
+
+function viewHome(){
+  const info=ls.get('jg:minfo',{}), all=PREVIEW?LocalStore._cases():{};
+  const mine=Object.keys(mineAll()).map(id=>{ const c=all[id]||info[id]||{}; return {id,item:c.item||'',owner:c.owner||'',closed:!!c.closed,at:c.createdAt||c.at||0}; })
+    .filter(c=>!PREVIEW||all[c.id]).sort((a,b)=>b.at-a.at);
+  return '<div class="stack"><h1 class="h-hero" tabindex="-1">你还是剁手吧</h1><p class="lede">想买又下不了手？开个庭，让朋友来判。</p></div>'
+   +'<div class="actionbar"><button class="btn primary" data-act="new">'+SVGI.gavel+'我要受审</button></div>'
+   +(mine.length?'<div class="box stack"><h3>我的案子</h3>'+(S.msg&&S.msgAt==='home'?msgHTML():'')+'<ul class="cases">'+mine.map(c=>{ const name=c.item?esc(c.owner)+'想买'+esc(c.item):'第 '+esc(c.id)+' 号案';
+      return '<li><div class="crow"><button class="link" data-act="open" data-id="'+esc(c.id)+'">'+name+'</button><span class="st'+(c.closed?' done':'')+'">'+(c.closed?'已结案':'审理中')+'</span>'
+        +'<button type="button" class="link small del" data-act="askdel" data-id="'+esc(c.id)+'" aria-label="删除「'+name+'」">删除</button></div>'
+        +(S.confirm==='delete'&&S.delId===c.id?delConfirm():'')+'</li>'; }).join('')+'</ul></div>':'')
+   +'<div class="stack"><h2>怎么玩</h2><ol class="steps">'
+   +'<li><p>写下你想剁手的东西，开一个案子，为你自己辩护。</p></li>'
+   +'<li><p>把链接发给朋友，让他们当你的陪审员，审判这桩案子。</p></li>'
+   +'<li><p>等朋友给出判决，看看他们的理由，再决定剁不剁手。</p></li></ol></div>'
+   +'<div class="box stack"><h3>不用注册，不用下载</h3><p>打开网页就能用，手机和电脑都可以，免费。想了解更多，可以看<button class="link" data-act="about">玩法说明</button>。</p></div>'
+   +siteFoot();
+}
+
+function viewNew(){
+  const f=S.form, ic=(SC&&SC.ICONS)||[{id:'box',name:'神秘盒子'}];
+  const inp=(id,k,label,max,ph,req) => '<div class="field"><div class="lab"><label for="f-'+id+'">'+label+(req?'':tag)+'</label>'+cnt('f-'+id,f[k],max)+'</div>'
+    +'<input type="text" id="f-'+id+'" data-f="'+k+'" data-max="'+max+'" value="'+esc(f[k])+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+(req?' required aria-required="true"':'')+' autocomplete="off"></div>';
+  return '<div class="stack tight"><p class="meta">立案登记</p><h1 class="h-page" tabindex="-1">我要受审</h1></div>'
+   +'<p>写清楚你想买什么、为什么想买，一份优秀的辩护词才能拿到批准。</p>'
+   +'<form class="stack" id="newform" novalidate>'
+   +inp('owner','owner','被告姓名',L.owner,'朋友怎么称呼你',true)
+   +inp('item','item','想买什么',L.item,'比如：降噪耳机',true)
+   +'<div class="field"><div class="lab"><label for="f-price">涉案金额'+tag+'</label></div><div class="money">'
+   +'<input type="text" id="f-price" data-f="price" inputmode="decimal" value="'+esc(f.price)+'" placeholder="比如：1899" autocomplete="off">'
+   +'<select id="f-cur" data-f="cur" aria-label="货币">'+Object.keys(CURS).map(k=>'<option value="'+k+'"'+(f.cur===k?' selected':'')+'>'+CURS[k].sym+' '+CURS[k].name+'</option>').join('')+'</select></div></div>'
+   +'<div class="field"><div class="lab"><label for="f-reason">辩护词'+tag+'</label>'+cnt('f-reason',f.reason,L.reason)+'</div>'
+   +'<textarea id="f-reason" class="tall" data-f="reason" data-max="'+L.reason+'" placeholder="比如：地铁上太吵了，想安静一会儿。">'+esc(f.reason)+'</textarea></div>'
+   +inp('alt','alt','替代品',L.alt,'无',false)
+   +'<div class="field"><div class="lab"><span class="lt" id="lab-ex">证物</span></div>'
+   +'<div class="seg exseg" role="group" aria-labelledby="lab-ex"><button type="button" data-act="exmode" data-v="icon" aria-pressed="'+(f.exMode!=='photo')+'"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>用图标</button><button type="button" data-act="exmode" data-v="photo" aria-pressed="'+(f.exMode==='photo')+'">'+SVGI.cam+'用照片</button></div>'
+   +'<div class="expanel">'
+   +(f.exMode==='photo'
+     ?(f.img?'<div class="thumb"><img src="'+esc(f.img)+'" alt="证物照片预览"><button type="button" class="btn sm" data-act="rmphoto">换一张</button></div>'
+       :'<label class="btn upl">'+SVGI.cam+(f.imgBusy?'正在压缩照片…':'上传一张照片')+'<input type="file" id="f-photo" accept="image/*" aria-describedby="lab-ex"'+(f.imgBusy?' disabled':'')+'></label>')
+     :'<div class="icons" role="group" aria-label="证物图标">'+ic.map(i=>'<button type="button" class="ico" data-act="icon" data-id="'+esc(i.id)+'" title="'+esc(i.name)+'" aria-pressed="'+(f.icon===i.id)+'">'+iconSVG(i.id,28)+'<span class="vh">'+esc(i.name)+'</span></button>').join('')+'</div>')
+   +'</div></div>'
+   +msgHTML()
+   +'<div class="actionbar"><button type="submit" class="btn primary" data-act="create"'+(S.busy||f.imgBusy?' disabled':'')+'>'+SVGI.gavel+(S.busy?'正在立案…':'开庭')+'</button><button type="button" class="link" data-act="home">先不了</button></div>'
+   +'</form>'+siteFoot();
+}
+
+function caseHead(c){
+  const price=fmtPrice(c.price,c.cur,c.priceText);
+  return '<div class="stack tight"><p class="meta">第 '+esc(c.id)+' 号案 · 被告：'+esc(c.owner)+'</p><h1 class="h-page" tabindex="-1">'+esc(c.owner)+'想买'+esc(c.item)+'</h1></div>'
+   +(c.closed?'<p class="stamp" role="status">本案已结</p>':'')
+   +'<div class="card"><div class="top"><div class="item">'+esc(c.item)+'</div>'+(price?'<div class="pill">涉案金额 '+esc(price)+'</div>':'')+'</div>'
+   +'<div class="facts">'+(c.reason?'<div><b>辩护词：</b>'+esc(c.reason)+'</div>':'')+'<div><b>替代品：</b>'+esc(c.alt||'无')+'</div></div></div>';
+}
+function voteForm(c){
+  const v=S.vote;
+  return '<form class="stack" id="voteform" novalidate style="gap:14px"><div class="fields">'
+   +'<div class="lab"><label for="a-name">陪审员姓名'+tag+'</label>'+cnt('a-name',v.name,L.name)+'</div>'
+   +'<input type="text" id="a-name" data-v="name" data-max="'+L.name+'" value="'+esc(v.name)+'" placeholder="'+ANON+'" autocomplete="off">'
+   +'<div class="lab"><label for="a-msg">陈述意见'+tag+'</label>'+cnt('a-msg',v.msg,L.msg)+'</div>'
+   +'<textarea id="a-msg" data-v="msg" data-max="'+L.msg+'" placeholder="比如：你上个月刚买过一副">'+esc(v.msg)+'</textarea></div>'
+   +msgHTML()
+   +'<div class="verdicts"><button type="button" class="vbtn yes" data-act="vote" data-v="yes"'+(S.busy?' disabled':'')+'>准了</button><button type="button" class="vbtn no" data-act="vote" data-v="no"'+(S.busy?' disabled':'')+'>驳回</button></div>'
+   +'<p class="hint c">一人一票，不能更改。投完可以看到其他人的判决。</p></form>';
+}
+const W = t => { const n=t.yes+t.no; if(!n) return 50; return Math.max(25,Math.min(75,t.yes/n*100)); };   // 两边最悬殊也只画成 3:1，再悬殊会挤到「准了」「驳回」的字
+function vsHTML(t,anim){
+  const w=anim?50:W(t), at=w.toFixed(2);
+  return '<div class="vs'+(anim?'':' still')+'" id="vs" data-w="'+W(t).toFixed(2)+'">'
+   +'<p class="vh">准了 '+t.yes+' 票，驳回 '+t.no+' 票</p>'
+   +'<div class="vs-bar" aria-hidden="true"><div class="vs-yes" style="width:calc('+at+'% + 13px)"></div><i class="vs-cut" style="left:'+at+'%"></i>'
+   +'<div class="vs-side l"><span class="vs-lab">准了</span><b class="vs-n" data-n="'+t.yes+'">'+(anim?0:t.yes)+'</b></div>'
+   +'<div class="vs-side r"><span class="vs-lab">驳回</span><b class="vs-n" data-n="'+t.no+'">'+(anim?0:t.no)+'</b></div></div>'
+   +'<span class="vs-badge" aria-hidden="true" style="left:calc(3px + (100% - 6px) * '+(at/100)+' + 13px)">VS</span></div>';
+}
+function opHTML(v,c,withAppend){
+  const notes=v.notes||[];
+  const me=v.mine&&!isOwner();
+  return '<li class="op'+(me?' me':'')+'"'+(me?' id="myop"':'')+'><div class="who"><b>'+(v.name?esc(v.name):ANON)+'</b><span class="vt '+(v.verdict==='yes'?'yes':'no')+'">'+(v.verdict==='yes'?'准了':'驳回')+'</span>'+(me?'<span class="mine">我的判决</span>':'')+'</div>'
+   +(v.msg?'<p>'+esc(v.msg)+'</p>':'')
+   +(notes.length?'<div class="notes">'+notes.map(n=>'<p><span class="add">追加</span>'+esc(n.msg)+'</p>').join('')+'</div>':'')
+   +(withAppend&&me?appendHTML(v,c):'')+'</li>';
+}
+function appendHTML(v,c){
+  const left=L.notes-(v.notes||[]).length;
+  if(c.closed) return '';
+  if(left<=0) return '<p class="hint append">无法追加更多意见。</p>';
+  return '<div class="append stack" style="gap:8px"><div class="lab"><label for="a-note">追加意见</label>'+cnt('a-note',S.note,L.note)+'</div>'
+   +'<textarea id="a-note" data-n="1" data-max="'+L.note+'" placeholder="想到什么再补一句。">'+esc(S.note)+'</textarea>'
+   +(S.msg&&S.msgAt==='note'?msgHTML():'')
+   +'<div class="row" style="justify-content:space-between"><span class="hint">还可以追加 '+left+' 次</span><button type="button" class="btn sm" data-act="note"'+(S.busy?' disabled':'')+'>追加意见</button></div></div>';
+}
+function resultHTML(g){
+  const c=g.case, t=g.tally||{yes:0,no:0}, list=(g.votes||[]).slice().sort((a,b)=>b.at-a.at), n=t.yes+t.no;
+  const key=c.id+':'+t.yes+':'+t.no, anim=!REDUCED&&S.vsKey!==key; S.vsKey=key;
+  return '<div class="stack"><h2>判决</h2>'+vsHTML(t,anim)
+   +'<p class="sum">'+(n?'共 '+n+' 位陪审员表态':(isOwner()?'还没有陪审员表态。把链接发给朋友吧。':'还没有陪审员表态。'))+'</p>'
+   +(list.length?'<ul class="ops">'+list.map(v=>opHTML(v,c,true)).join('')+'</ul>':'')+'</div>';
+}
+function ownerBox(g){
+  const c=g.case, id=c.id, cf=S.confirm;
+  return '<div class="box stack"><h3>这是你的案子</h3>'
+   +'<p class="small">把链接发给朋友，请他们来当陪审员。</p>'
+   +'<div class="copyrow"><input type="text" id="u-share" readonly value="'+esc(shareURL(id))+'" aria-label="案子的链接"><button type="button" class="btn sm" data-act="copy" data-t="share">'+SVGI.copy+(S.copied==='share'?'已复制':'复制链接')+'</button></div>'
+   +shareHTML(g)
+   +(PREVIEW?'<p class="small muted">预览版的案子只保存在这台设备上，这条链接也只有在这台设备上才能打开，发给朋友他们打不开。可以点下面的「换个陪审员」，自己先投几票试试。</p>':'')
+   +'<div class="mgmt stack"><h4>管理链接</h4><p class="small">保存好，找不到自己的案子时进入该链接，用它找回被告身份，记得<b>别发给别人</b>。'+(PREVIEW?'预览版里只在这台设备有效。':'')+'</p>'
+   +'<div class="copyrow"><input type="text" id="u-mgmt" readonly value="'+esc(mgmtURL(id))+'" aria-label="管理链接"><button type="button" class="btn sm" data-act="copy" data-t="mgmt">'+SVGI.copy+(S.copied==='mgmt'?'已复制':'复制')+'</button></div></div>'
+   +(S.msg&&S.msgAt==='owner'?msgHTML():'')
+   +(cf==='delete'?delConfirm()
+     :cf==='close'?'<div class="confirm" role="group" aria-label="确认结案"><p class="small"><b>确定结案吗？</b>结案后不能再投票，也不能追加意见，已有的判决和意见会留着。结案后将无法再次开庭。</p><div class="row"><button type="button" class="btn danger sm" data-act="doclose" id="cf-yes">确定结案</button><button type="button" class="link" data-act="nocf">先不结</button></div></div>'
+     :'<div class="row">'+(!c.closed?'<button type="button" class="btn sm" data-act="askclose">结案</button>':'')+'<button type="button" class="link small del" data-act="askdel" data-id="'+esc(id)+'">删除案子</button></div>')
+   +'</div>';
+}
+/* ───── 分享：文字加链接、微信里直接转发、海报 ───── */
+const WX = /MicroMessenger/i.test(navigator.userAgent||'');
+const CANSHARE = typeof navigator.share==='function';
+const SVGS = {
+  send:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+  pic:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>',
+  down:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>'
+};
+function inviteText(g){
+  const c=g.case, t=g.tally||{yes:0,no:0}, price=fmtPrice(c.price,c.cur,c.priceText), what=c.owner+'想买'+c.item+(price?'（'+price+'）':'');
+  return c.closed ? what+'，判决出来了：准了 '+t.yes+' 票，驳回 '+t.no+' 票。来看看大家怎么说：' : c.owner+'想买'+c.item+'，请你来当陪审团，你的一票至关重要！';
+}
+const POSTER = {key:'', url:'', file:null, busy:false, err:false};
+const posterKey = g => { const c=g.case, t=g.tally||{yes:0,no:0}; return [c.id,t.yes,t.no,c.closed?1:0].join(':'); };
+function shareHTML(g){
+  /* 微信里没有系统分享，给一个「复制文字和链接」；其他浏览器只给「分享给朋友」（调不出系统分享面板的浏览器上，它改为复制） */
+  return '<div class="row sharerow"><button type="button" class="btn sm" data-act="sysshare">'+SVGS.send+(S.copied==='invite'?'已复制，去粘贴给朋友':'分享给朋友')+'</button>'
+   +'<button type="button" class="btn sm" data-act="poster" aria-expanded="'+(!!S.poster)+'">'+SVGS.pic+(S.poster?'收起海报':'生成海报')+'</button></div>'
+   +(S.poster?posterHTML(g):'')+(S.wxguide?wxGuideHTML():'');
+}
+function posterHTML(g){
+  const ready=POSTER.key===posterKey(g)&&!!POSTER.url, c=g.case;
+  let canFile=false; try{ canFile=ready&&!!POSTER.file&&!!navigator.canShare&&navigator.canShare({files:[POSTER.file]}); }catch(e){}
+  return '<div class="poster stack" id="poster">'
+   +'<div class="pframe">'+(ready?'<img id="poster-img" alt="分享海报：'+esc(c.owner+'想买'+c.item)+'，带案子的二维码">':POSTER.err?'<p class="small">海报没画出来。<button type="button" class="link small" data-act="repost">再试一次</button></p>':'<p class="loading" role="status">正在画海报…</p>')+'</div>'
+   +(ready?'<div class="row" style="justify-content:center">'+(WX?'':'<a class="btn sm primary" id="poster-dl" download="你还是剁手吧-'+esc(c.id)+'.png">'+SVGS.down+'保存图片</a>')+(canFile?'<button type="button" class="btn sm" data-act="shareimg">'+SVGS.send+'分享图片</button>':'')+'</div>'
+     +'<p class="hint c">'+(WX?'长按上面的图片保存。':'保存不了的话，长按图片保存。')+'发到朋友圈、Instagram 或群里，朋友长按识别二维码就能进来。</p>':'')
+   +'</div>';
+}
+/* 微信里网页自己调不出分享面板，只能用微信右上角的菜单：盖一层指引，箭头指向右上角 */
+function wxGuideHTML(){
+  return '<div class="wxguide" role="dialog" aria-modal="true" aria-label="怎么在微信里分享" data-act="wxclose">'
+   +'<svg class="wxarrow" viewBox="0 0 120 130" width="120" height="130" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 122C22 70 52 34 100 16"/><path d="M72 12l30 3-12 28"/></svg>'
+   +'<ol class="wxsteps"><li>点右上角的 <b class="dots">···</b></li><li>选「转发给朋友」或「分享到朋友圈」</li></ol>'
+   +'<button type="button" class="btn" data-act="wxclose" id="wx-ok">知道了</button></div>';
+}
+async function makePoster(g){
+  const key=posterKey(g); POSTER.busy=true; POSTER.err=false;
+  try{
+    const c=g.case, cv=await window.Poster.make({case:c, tally:g.tally||{yes:0,no:0}, url:shareURL(c.id), price:fmtPrice(c.price,c.cur,c.priceText)});
+    POSTER.url=cv.toDataURL('image/png'); POSTER.key=key; POSTER.file=null;
+    try{ const blob=await new Promise(r=>cv.toBlob(r,'image/png')); if(blob&&typeof File==='function') POSTER.file=new File([blob],'你还是剁手吧-'+c.id+'.png',{type:'image/png'}); }catch(e){}
+  }catch(e){ POSTER.err=true; if(window.console) console.error(e); }
+  POSTER.busy=false; if(S.poster) render();
+}
+/* 每次重画页面后：海报面板开着就把图放进去；票数变了就重画一张 */
+function syncPoster(){
+  if(!S.poster) return; const g=D.g;
+  if(S.route.name!=='case'||!g||!isOwner()){ S.poster=false; return; }
+  if(POSTER.key===posterKey(g)&&POSTER.url){ const i=$('poster-img'), a=$('poster-dl'); if(i&&i.src!==POSTER.url) i.src=POSTER.url; if(a) a.href=POSTER.url; }
+  else if(!POSTER.busy&&!POSTER.err) makePoster(g);
+}
+
+function delConfirm(){
+  return '<div class="confirm" role="group" aria-label="确认删除案子"><p class="small"><b>确定删除这个案子吗？</b>案子、证物照片和所有判决、意见会一起删除，朋友再打开链接会看到案子不存在。删除后不能恢复。</p>'
+   +(S.msg&&S.msgAt==='delete'?msgHTML():'')
+   +'<div class="row"><button type="button" class="btn danger sm" data-act="dodel" id="cf-yes"'+(S.busy?' disabled':'')+'>'+(S.busy?'正在删除…':'确定删除')+'</button><button type="button" class="link" data-act="nocf">先不删</button></div></div>';
+}
+function helperHTML(id){
+  if(!PREVIEW) return '';
+  const back=asVisitor(id)&&!!mineAll()[id];
+  return '<div class="helper"><button type="button" class="link small" data-act="juror">换个陪审员（仅预览版）</button>'+(back?'<button type="button" class="link small" data-act="backowner">回到被告身份</button>':'')+'</div>';
+}
+function viewCase(){
+  if(D.missing) return '<div class="stack"><h1 class="h-page" tabindex="-1">没找到这个案子</h1><p>'+(D.neterr?'网络出了点问题，刷新页面再试一次。':'链接可能不完整，或者打错了。'+(PREVIEW?'预览版的案子只保存在创建它的那台设备上，别的设备打不开。':''))+'</p></div><div class="actionbar"><button class="btn primary" data-act="home">回到首页</button></div>'+siteFoot();
+  const g=D.g; if(!g) return '<p class="loading" role="status">正在调取卷宗…</p>';
+  const c=g.case; let h=caseHead(c);
+  if(S.claim==='ok') h+='<p class="note good" role="status">管理链接核对无误，这台设备记住你是被告了。</p>';
+  else if(S.claim==='bad') h+='<p class="note bad" role="status">这条管理链接对不上，下面按陪审员的身份显示。</p>';
+  if(S.msg&&S.msgAt==='vote'&&(isOwner()||g.myVote||c.closed)) h+=msgHTML();   // 投票被拒后表单已经不在了，提示放在这里
+  if(isOwner()) h+=resultHTML(g)+ownerBox(g);
+  else if(!g.myVote&&!c.closed) h+=voteForm(c);
+  else h+=resultHTML(g);
+  if(!isOwner()) h+='<div class="box stack"><h3>你也有想买的东西？</h3><p class="small">开个庭，让朋友来判。</p><div><button class="btn" data-act="new">我要受审</button></div></div>';
+  return h+helperHTML(c.id)+siteFoot();
+}
+
+function viewAbout(){
+  const qa=[
+    ['这是什么？','一个朋友之间用的小工具。想买一样东西又拿不定主意时，开一个「案子」，把链接发给朋友，请他们当陪审员，判你「准了」还是「驳回」。'],
+    ['怎么开庭？','点「我要受审」，填上案子相关的所有信息，就可以邀请朋友成为你的陪审员为你做出判决了。'],
+    ['陪审员怎么投票？','打开链接，给出自己的意见后选择「准了」或「驳回」，做出自己的判决。'],
+    ['投错了能改吗？','不能。一人一票，落槌后不能改。投完以后可以「追加意见」，补充几句话，判决不变。每人最多追加 '+L.notes+' 次，每次最多 '+L.note+' 个字。'],
+    ['谁能看到判决？','陪审员做出自己的判决后，就能看到其他人的判决。被告随时都能看到所有判决。'],
+    ['审判什么时候结束？','被告点「结案」就结束了。之后跟案子相关的一切都将被冻结，无法再次操作。'],
+    ['被告能删掉某条意见吗？','不能。被告不能删除单条意见，只能结案，或者把整个案子删掉。所以写意见时请友善一点。'],
+    ['一个案子最多多少人投票？','最多 '+L.votes+' 位陪审员。'],
+    ['换了手机还能管理我的案子吗？','保存好自己的管理链接，换新设备或是在别的浏览器打开时，进入管理链接即可绑定。'],
+    ['要注册或者付费吗？','都不用，为爱发电，完全免费。']
+  ];
+  if(PREVIEW) qa.push(['预览版有什么不同？','预览版的案子和投票只保存在这台设备的浏览器里，别的设备打不开。为了方便试用，案子页面下方有「换个陪审员」，可以在一台设备上轮流扮演不同的陪审员。']);
+  return '<div class="stack"><h1 class="h-page" tabindex="-1">玩法说明</h1><p class="lede">想买又下不了手？开个庭，让朋友来判。</p></div>'
+   +'<div class="stack">'+qa.map(x=>'<div class="box stack" style="gap:6px"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>').join('')+'</div>'
+   +'<div class="actionbar"><button class="btn primary" data-act="new">'+SVGI.gavel+'我要受审</button></div>'+siteFoot();
+}
+function viewPrivacy(){
+  const sec=(h,ps)=>'<div class="stack" style="gap:8px"><h2>'+h+'</h2>'+ps.map(p=>p[0]==='<'?p:'<p>'+p+'</p>').join('')+'</div>';
+  return '<div class="stack"><h1 class="h-page" tabindex="-1">隐私政策</h1><p class="small muted">最近更新：2026 年 11 月 23 日</p><p class="lede">这份说明讲清楚「你还是剁手吧」会保存什么、不会保存什么。</p></div>'
+   +(PREVIEW?'<p class="note">你现在用的是预览版：下面说的所有内容都只保存在这台设备的浏览器里，不会发到任何服务器。</p>':'')
+   +sec('不用登录',['本站没有账号系统，不需要邮箱、手机号或密码，也不要求你提供真实身份。'])
+   +sec('我们保存的内容',['<ul class="plain"><li>开庭时填写的内容：被告的名字、想买的东西、金额和货币、辩护词、替代品和选的图标。</li>'
+     +'<li>证物照片：上传前会先在你的浏览器里压缩，压缩后的照片和案子保存在一起。能打开这个案子的人都能看到它。</li>'
+     +'<li>投票：判决（准了或驳回）、陈述意见和追加意见，以及投票时间。</li>'
+     +'<li>陪审员名字是选填的。匿名投票不保存任何名字。</li></ul>',
+     '请不要在名字、辩护词和意见里填写电话、住址这类信息，也不要上传带有这类信息的照片。'])
+   +sec('浏览器里保存的内容',['你的浏览器里会保存一个随机生成的编号。它不包含任何个人信息，只用来确保每人只能投一票，以及让投过票的人可以追加意见。',
+     '如果你开过庭，浏览器里还会保存案子的编号和被告密钥（用来证明你是被告），以及你上次填的被告名字。这些都存在浏览器的本地存储里，清除浏览器数据就会删除。本站不使用 cookie 跟踪你。'])
+   +sec('IP 地址',['你的 IP 地址只用来限制投票频率：同一个 IP 地址在同一个案子里，每小时最多投 '+L.rate+' 票，用来防止刷票。'])
+   +sec('谁能看到什么',['<ul class="plain"><li>被告能看到所有判决和意见。</li><li>投过票的陪审员，或者结案后的所有访客，都能看到判决和意见。</li></ul>'])
+   +sec('删除',['被告可以随时删除整个案子：案子、证物照片和所有判决、意见会一起从服务器上删除，不能恢复。被告不能删除单条意见。如果你想删除自己写的意见，请通过下面的联系方式告诉我们，附上案子的链接。'])
+   +sec('第三方服务',['页面的字体由 Google Fonts 提供。和访问任何网站一样，加载字体时 Google 会收到你的 IP 地址和浏览器信息。'])
+   +sec('我们不做的事',['<ul class="plain"><li>不出售你的信息。</li></ul>'])
+   +sec('政策的变更',['这份政策有变化时，会更新本页顶部的日期。'])
+   +sec('联系方式',[contactLine()])
+   +siteFoot();
+}
+
+/* 联系方式不写在网页里：部署后由服务器从后台设置的变量里读出来交给网页（window.JG_CONTACT），没设置就显示占位 */
+function contactLine(){
+  const c=(window.JG_CONTACT&&typeof window.JG_CONTACT==='object')?window.JG_CONTACT:{}, parts=[];
+  const mail=typeof c.email==='string'&&/^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}$/.test(c.email)?c.email:'', wx=typeof c.wechat==='string'?clip(c.wechat,40):'';
+  if(mail) parts.push('邮箱 <a href="mailto:'+esc(mail)+'">'+esc(mail)+'</a>');
+  if(wx) parts.push('微信 '+esc(wx));
+  return parts.length?parts.join('，'):'[联系方式待补充]';
+}
+
+/* ───────────── 场景 ───────────── */
+let sceneKey='';
+function exhibitOf(c){ return c&&showImg(c.img) ? {type:'photo',src:c.img} : {type:'icon',icon:(c&&c.icon)||'box'}; }
+function sceneOpts(){
+  const r=S.route;
+  if(r.name==='new'){ const f=S.form; return {mood:'plead',exhibit:(f.img&&f.exMode==='photo')?{type:'photo',src:f.img}:{type:'icon',icon:f.icon||'box'}}; }
+  if(r.name==='case'){
+    if(D.missing) return {mood:'zen',exhibit:{type:'icon',icon:'box'},bubble:'案子去哪儿了'};
+    const g=D.g; if(!g) return {mood:'plead',exhibit:{type:'icon',icon:'box'}};
+    const ex=exhibitOf(g.case);
+    if(S.justVoted) return {mood:S.justVoted==='yes'?'freed':'zen',exhibit:ex,react:true};
+    if(g.tally&&(isOwner()||g.visible)){ const t=g.tally; return {mood:t.yes>t.no?'freed':t.no>t.yes?'zen':'plead',exhibit:ex}; }
+    if(g.myVote) return {mood:g.myVote.verdict==='yes'?'freed':'zen',exhibit:ex};
+    return {mood:'plead',exhibit:ex};
+  }
+  return {mood:'plead',exhibit:{type:'icon',icon:'box'}};
+}
+/* 手机上法庭固定在顶部，画面裁矮一点，少占篇幅 */
+const MQ_PHONE=(()=>{ try{ return window.matchMedia('(max-width:859px)'); }catch(e){ return null; } })();
+function drawScene(force){
+  const o=sceneOpts(); o.compact=!!(MQ_PHONE&&MQ_PHONE.matches);
+  const k=JSON.stringify([o.compact,o.mood,o.exhibit.type,o.exhibit.icon||'',o.exhibit.src?o.exhibit.src.length+o.exhibit.src.slice(-24):'',o.bubble||'',!!o.react]);
+  if(!force&&k===sceneKey) return; sceneKey=k;
+  try{ if(SC&&SC.render) SC.render($('scene'),o); }catch(e){ if(window.console) console.error(e); }
+  if(o.react) S.justVoted=null;     // 过场动画只播一次
+}
+
+/* ───────────── 渲染 ───────────── */
+/* 标签页标题：和服务器发网页时写的一样，页面里换路由时跟着换 */
+function docTitle(){
+  const r=S.route, site='你还是剁手吧';
+  if(r.name==='about') return '玩法说明 · '+site; if(r.name==='privacy') return '隐私政策 · '+site; if(r.name==='new') return '我要受审 · '+site;
+  if(r.name==='case'&&D.g&&D.g.case) return D.g.case.owner+'想买'+D.g.case.item+'，请你来判';
+  return site;
+}
+function render(){
+  const r=S.route, html = r.name==='new'?viewNew() : r.name==='case'?viewCase() : r.name==='about'?viewAbout() : r.name==='privacy'?viewPrivacy() : viewHome();
+  $('panel').innerHTML=html;
+  $('pfoot').hidden=!PREVIEW;
+  { const b=document.querySelector('.brand'); b.hidden=false; b.textContent = r.name==='home' ? '你还是剁手吧' : '回到首页'; }     // 首页上这个小条显示站名，其他页面是「回到首页」
+  const t=docTitle(); if(document.title!==t) document.title=t;
+  drawScene(false);
+  animateVS();
+  syncPoster();
+}
+function animateVS(){
+  const vs=$('vs'); if(!vs||vs.classList.contains('still')) return;
+  const w=+vs.dataset.w;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    const y=vs.querySelector('.vs-yes'), c=vs.querySelector('.vs-cut'), b=vs.querySelector('.vs-badge'); if(!y) return;
+    y.style.width='calc('+w+'% + 13px)'; c.style.left=w+'%'; b.style.left='calc(3px + (100% - 6px) * '+(w/100)+' + 13px)';
+    const ns=vs.querySelectorAll('.vs-n'), t0=performance.now();
+    const step=now=>{ const p=Math.min(1,(now-t0)/900), e=1-Math.pow(1-p,3); ns.forEach(n=>{ n.textContent=String(Math.round(e*(+n.dataset.n))); }); if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }));
+}
+let toastT=0;
+function toast(t){ const el=$('toast'); el.textContent=t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>{ el.classList.remove('on'); el.textContent=''; },REDUCED?2200:1900); }
+
+/* ───────────── 路由 ───────────── */
+/* 预览版用 # 路由：#/、#/new、#/c/案号、#/about、#/privacy；管理链接是 #/c/案号&owner=密钥。
+   部署后用正常路径：/、/new、/c/案号、/about、/privacy；管理链接是 /c/案号#owner=密钥（# 后面的内容不会发给服务器）。 */
+function routeOf(p){ p=(p||'/').replace(/\/+$/,'')||'/';
+  if(p==='/new') return {name:'new'}; if(p==='/about') return {name:'about'}; if(p==='/privacy') return {name:'privacy'};
+  const m=/^\/c\/([a-z0-9]{4,12})$/.exec(p); return m?{name:'case',id:m[1]}:{name:'home'}; }
+function parseRoute(){
+  if(API){ const r=routeOf(location.pathname); const q=new URLSearchParams((location.hash||'').slice(1)), k=q.get('owner');
+    if(k&&r.name==='case'&&/^[A-Za-z0-9_-]{8,64}$/.test(k)){ CLAIM={id:r.id,key:k}; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+    return r; }
+  const h=(location.hash||'').replace(/^#/,''), parts=h.split('&'), r=routeOf(parts[0]||'/');
+  if(parts.length>1&&r.name==='case'){ const k=new URLSearchParams(parts.slice(1).join('&')).get('owner');
+    if(k&&/^[A-Za-z0-9_-]{8,64}$/.test(k)) CLAIM={id:r.id,key:k};
+    try{ history.replaceState(null,'',location.pathname+location.search+'#/c/'+r.id); }catch(e){} }
+  return r;
+}
+const routeKey = r => r.name+':'+(r.id||'');
+const linkOf = r => (API?'':'#')+(r.name==='case'?'/c/'+r.id:r.name==='home'?'/':'/'+r.name);
+async function loadCase(id){
+  let g; try{ g=await Store.getCase(id); }catch(e){ g='err'; }
+  return g;
+}
+async function enter(r,focus){
+  S.route=r; S.msg=''; S.msgAt=''; S.confirm=null; S.copied=''; S.busy=false;
+  if(r.name==='new'&&!S.form){ S.form=newForm(); }
+  if(r.name==='case'){
+    const same=D.g&&D.g.case&&D.g.case.id===r.id;
+    if(!same){ D={g:null,missing:false,neterr:false}; S.vote={name:'',msg:''}; S.note=''; S.claim=''; }
+    render();
+    const claim=CLAIM&&CLAIM.id===r.id?CLAIM:null; CLAIM=null;
+    let before=null;
+    if(claim){ before=mineAll()[r.id]||null; setMine(r.id,claim.key); const a=ls.get('jg:actv',{}); delete a[r.id]; ls.set('jg:actv',a); }
+    let g=await loadCase(r.id);
+    if(claim){ const ok=g&&g!=='err'&&g.mine;
+      if(ok){ S.claim='ok'; } else { setMine(r.id,before); S.claim='bad'; if(before&&g&&g!=='err') g=await loadCase(r.id); } }
+    if(routeKey(S.route)!==routeKey(r)) return;
+    if(g==='err'){ D={g:null,missing:true,neterr:true}; }
+    else if(!g){ D={g:null,missing:true,neterr:false}; }
+    else { D={g,missing:false,neterr:false}; if(g.mine) setInfo(r.id,g.case); }
+  }
+  render();
+  if(focus){ const h=document.querySelector('#panel h1'); if(h) try{ h.focus({preventScroll:true}); }catch(e){} }
+}
+function go(r){
+  try{ const u=linkOf(r);
+    if(API){ if(location.pathname!==u) history.pushState(null,'',u); }
+    else if((location.hash||'')!==u){ history.pushState(null,'',location.pathname+location.search+u); } }catch(e){}
+  S.poster=false; S.wxguide=false; window.scrollTo(0,0); enter(r,true);
+}
+async function refresh(){ const id=S.route.id; const g=await loadCase(id); if(routeKey(S.route)!=='case:'+id) return;
+  if(g&&g!=='err'){ D={g,missing:false,neterr:false}; if(g.mine) setInfo(id,g.case); } else if(!g) D={g:null,missing:true,neterr:false};
+  render(); }
+window.addEventListener('popstate',()=>{ const r=parseRoute(); if(routeKey(r)!==routeKey(S.route)||CLAIM) enter(r); });
+window.addEventListener('hashchange',()=>{ const r=parseRoute(); if(routeKey(r)!==routeKey(S.route)||CLAIM) enter(r); });
+// 部署后：停在案子页面时每隔一会儿看看有没有新判决（正在打字时不打扰）
+setInterval(async()=>{ if(!API||document.hidden||S.route.name!=='case'||!D.g||S.busy||S.confirm) return;
+  const a=document.activeElement; if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!a.readOnly) return;
+  const id=S.route.id, old=D.g; let g; try{ g=await Store.getCase(id); }catch(e){ return; }
+  if(!g||S.route.id!==id||!D.g) return;
+  const sig=x=>JSON.stringify([x.tally,(x.votes||[]).map(v=>v.id+(v.notes||[]).length),x.case.closed,x.case.public,!!x.myVote]);
+  if(sig(g)!==sig(old)){ D.g=g; render(); } }, 25000);
+
+/* ───────────── 照片压缩 ───────────── */
+function loadImage(file){ return new Promise((ok,no)=>{ const u=URL.createObjectURL(file), im=new Image(); im.onload=()=>{ ok(im); setTimeout(()=>URL.revokeObjectURL(u),0); }; im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error('img')); }; im.src=u; }); }
+async function compress(file){
+  const im=await loadImage(file), MAXB=300*1024;
+  let scale=Math.min(1,1200/Math.max(im.naturalWidth||im.width,im.naturalHeight||im.height));
+  for(let round=0;round<6;round++){
+    const w=Math.max(1,Math.round((im.naturalWidth||im.width)*scale)), h=Math.max(1,Math.round((im.naturalHeight||im.height)*scale));
+    const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const x=cv.getContext('2d');
+    x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(im,0,0,w,h);
+    for(let q=.85;q>=.5-1e-9;q-=.05){ const d=cv.toDataURL('image/jpeg',+q.toFixed(2)); if(Math.ceil((d.length-23)*3/4)<=MAXB) return d; }
+    scale*=.75;                    // 质量降到 0.5 还太大：缩小尺寸再试
+  }
+  throw new Error('big');
+}
+
+/* ───────────── 操作 ───────────── */
+function focusSoon(id){ setTimeout(()=>{ const e=$(id); if(e) e.focus(); },0); }
+async function mutate(fn,at,ok){
+  if(S.busy) return; S.busy=true; S.msg=''; S.msgAt=at; render();
+  let r; try{ r=await fn(); }catch(e){ r={error:'net'}; }
+  S.busy=false;
+  if(!r||r.error){ S.msg=ERR[r&&r.error]||ERR.net; if(r&&(r.error==='voted'||r.error==='closed')) await refresh(); else render(); return false; }
+  if(ok) ok(r); await refresh(); return true;
+}
+let viewerBack=null;
+function openViewer(src){ if(!showImg(src)) return; const v=$('viewer'); viewerBack=document.activeElement;
+  v.innerHTML='<img src="'+esc(src)+'" alt="证物照片"><button type="button" class="btn" data-act="vclose" id="vclose">关上</button>';
+  v.setAttribute('role','dialog'); v.setAttribute('aria-modal','true'); v.setAttribute('aria-label','证物照片'); v.hidden=false; focusSoon('vclose'); }
+function closeViewer(){ const v=$('viewer'); if(v.hidden) return; v.hidden=true; v.innerHTML=''; if(viewerBack&&viewerBack.focus) try{ viewerBack.focus(); }catch(e){} viewerBack=null; }
+
+const ACT = {
+  home(){ go({name:'home'}); }, new(){ go({name:'new'}); }, about(){ go({name:'about'}); }, privacy(){ go({name:'privacy'}); },
+  open(el){ go({name:'case',id:el.dataset.id}); },
+  icon(el){ const f=S.form; if(!f) return; f.icon=el.dataset.id; f.manual=true; render(); const b=document.querySelector('.ico[data-id="'+CSS.escape(f.icon)+'"]'); if(b) b.focus(); },
+  exmode(el){ const f=S.form; if(!f) return; f.exMode=el.dataset.v==='photo'?'photo':'icon'; S.msg=''; render(); const b=document.querySelector('.exseg [data-v="'+f.exMode+'"]'); if(b) b.focus(); },
+  rmphoto(){ const f=S.form; if(!f) return; f.img=null; S.msg=''; render(); focusSoon('f-photo'); },
+  async create(){
+    const f=S.form; if(!f||S.busy||f.imgBusy) return;
+    const owner=clip(f.owner,L.owner), item=clip(f.item,L.item);
+    if(!owner){ S.msg='先写上被告姓名，朋友才知道是谁在受审。'; render(); focusSoon('f-owner'); return; }
+    if(!item){ S.msg='写上你想买什么。'; render(); focusSoon('f-item'); return; }
+    let price=null, priceText=null; const ps=String(f.price||'').replace(/\s/g,'').replace(/，/g,',').replace(/[.,]$/,'');
+    if(ps){ if(!PRICE_RE.test(ps)){ S.msg='涉案金额只能填数字，比如 1899 或 19.9。'; render(); focusSoon('f-price'); return; } priceText=ps; price=+ps.replace(',','.'); }
+    const data={owner,item,price,priceText,cur:f.cur,reason:clip(f.reason,L.reason),alt:clip(f.alt,L.alt)||'无',icon:f.icon||'box',img:(f.exMode==='photo'&&f.img)||null};
+    S.busy=true; S.msg=''; render();
+    let r; try{ r=await Store.createCase(data); }catch(e){ r={error:'net'}; }
+    S.busy=false;
+    if(!r||r.error||!r.id){ S.msg=ERR[r&&r.error]||ERR.net; render(); return; }
+    setMine(r.id,r.key); setInfo(r.id,Object.assign({createdAt:Date.now()},data)); ls.set('jg:name',owner); ls.set('jg:cur',f.cur);
+    S.form=null; go({name:'case',id:r.id}); toast('开庭！');
+  },
+  async vote(el){
+    const g=D.g; if(!g||isOwner()||S.busy) return; const verdict=el.dataset.v==='yes'?'yes':'no';
+    S.busy=true; S.msg=''; S.msgAt='vote'; render();
+    let r; try{ r=await Store.vote(g.case.id,{verdict,name:clip(S.vote.name,L.name),msg:clip(S.vote.msg,L.msg)}); }catch(e){ r={error:'net'}; }
+    if(!r||r.error){ S.busy=false; S.msg=ERR[r&&r.error]||ERR.net; if(r&&(r.error==='voted'||r.error==='closed')) await refresh(); else render(); return; }
+    S.vote={name:'',msg:''};
+    /* 宣判过场：回到页面顶部，镜头推到法官，敲完法槌再出结果 */
+    let ms=0; try{ window.scrollTo({top:0,behavior:REDUCED?'auto':'smooth'}); if(SC&&SC.verdict) ms=SC.verdict($('scene'),{exhibit:exhibitOf(g.case),compact:!!(MQ_PHONE&&MQ_PHONE.matches)})||0; }catch(e){}
+    if(ms) await new Promise(res=>setTimeout(res,ms));
+    S.busy=false;
+    if(S.route.name!=='case'||S.route.id!==g.case.id){ sceneKey=''; render(); return; }   // 过场还没播完人就走开了：不再宣判，照常画当前页面
+    S.justVoted=verdict; toast(verdict==='yes'?'准了！':'驳回！'); await refresh();
+    /* 先让人看一眼被告的反应，再把自己的判决滚到眼前 */
+    setTimeout(()=>{ if(S.msg) return; const m=$('myop'); if(m&&m.scrollIntoView) m.scrollIntoView({block:'center',behavior:REDUCED?'auto':'smooth'}); },ms?1500:0);
+  },
+  async note(){
+    const g=D.g; if(!g) return; const msg=clip(S.note,L.note);
+    if(!msg){ S.msg=ERR.empty; S.msgAt='note'; render(); focusSoon('a-note'); return; }
+    const ok=await mutate(()=>Store.addNote(g.case.id,{msg}),'note',()=>{ S.note=''; toast('已追加'); });
+    if(!ok) focusSoon('a-note');
+  },
+  copy(el){ const t=el.dataset.t, inp=$(t==='mgmt'?'u-mgmt':'u-share'); if(!inp) return;
+    const done=ok=>{ if(ok){ S.copied=t; render(); setTimeout(()=>{ if(S.copied===t){ S.copied=''; render(); } },2200); } else { inp.focus(); inp.select(); } };
+    try{ navigator.clipboard.writeText(inp.value).then(()=>done(true),()=>done(false)); }catch(e){ done(false); } },
+  invite(){ const g=D.g; if(!g) return; const text=inviteText(g)+'\n'+shareURL(g.case.id);
+    const done=ok=>{ if(ok){ S.copied='invite'; render(); setTimeout(()=>{ if(S.copied==='invite'){ S.copied=''; render(); } },2200); } else { const inp=$('u-share'); if(inp){ inp.focus(); inp.select(); } toast('没复制上，请手动复制上面的链接'); } };
+    try{ navigator.clipboard.writeText(text).then(()=>done(true),()=>done(false)); }catch(e){ done(false); } },
+  wxclose(){ S.wxguide=false; render(); const b=document.querySelector('[data-act=sysshare]'); if(b) b.focus(); },
+  sysshare(){ const g=D.g; if(!g) return; if(WX){ S.wxguide=true; render(); focusSoon('wx-ok'); return; } if(!CANSHARE){ ACT.invite(); return; } try{ navigator.share({title:docTitle(), text:inviteText(g), url:shareURL(g.case.id)}).catch(()=>{}); }catch(e){} },
+  poster(){ S.poster=!S.poster; POSTER.err=false; render(); if(S.poster){ const p=$('poster'); if(p&&p.scrollIntoView) p.scrollIntoView({block:'nearest',behavior:REDUCED?'auto':'smooth'}); } },
+  repost(){ POSTER.err=false; render(); },
+  shareimg(){ if(!POSTER.file) return; try{ navigator.share({files:[POSTER.file]}).catch(()=>{}); }catch(e){} },
+  askclose(){ S.confirm='close'; render(); focusSoon('cf-yes'); },
+  nocf(){ const w=S.confirm, id=S.delId; S.confirm=null; S.delId=null; if(S.msgAt==='delete') S.msg=''; render();
+    const b=w==='delete'?document.querySelector('[data-act=askdel][data-id="'+CSS.escape(id||'')+'"]'):document.querySelector('[data-act=askclose]'); if(b) b.focus(); },
+  askdel(el){ S.confirm='delete'; S.delId=el.dataset.id; S.msg=''; render(); focusSoon('cf-yes'); },
+  async dodel(){
+    const id=S.delId; if(!id||S.busy) return;
+    S.busy=true; S.msg=''; render();
+    let r; try{ r=await Store.deleteCase(id); }catch(e){ r={error:'net'}; }
+    S.busy=false;
+    if(r&&r.error&&r.error!=='missing'){ S.msg=ERR[r.error]||ERR.net; S.msgAt='delete'; render(); return; }   // 已经不存在了也算删掉
+    setMine(id,null); const info=ls.get('jg:minfo',{}); delete info[id]; ls.set('jg:minfo',info); const a=ls.get('jg:actv',{}); delete a[id]; ls.set('jg:actv',a);
+    S.confirm=null; S.delId=null;
+    if(S.route.name==='case'&&S.route.id===id){ D={g:null,missing:false,neterr:false}; go({name:'home'}); } else render();
+    toast('案子已删除');
+  },
+  async doclose(){ const g=D.g; if(!g) return; S.confirm=null; await mutate(()=>Store.closeCase(g.case.id),'owner',()=>toast('本案已结')); },
+  juror(){ if(!PREVIEW||S.route.name!=='case') return; const id=S.route.id;
+    if(!ls.get('jg:ocid',null)) ls.set('jg:ocid',CID);   // 记住本来的访客编号，回到被告身份时换回来
+    CID=rnd(16,LOW); ls.set('jg:cid',CID);
+    if(mineAll()[id]){ const a=ls.get('jg:actv',{}); a[id]=true; ls.set('jg:actv',a); }
+    S.vote={name:'',msg:''}; S.note=''; S.claim=''; S.vsKey=''; refresh().then(()=>{ toast('换了一位陪审员'); window.scrollTo(0,0); }); },
+  backowner(){ if(!PREVIEW||S.route.name!=='case') return; const id=S.route.id, a=ls.get('jg:actv',{}); delete a[id]; ls.set('jg:actv',a);
+    const o=ls.get('jg:ocid',null); if(o){ CID=o; ls.set('jg:cid',o); ls.del('jg:ocid'); }
+    S.claim=''; S.vsKey=''; refresh().then(()=>{ toast('回到被告席'); window.scrollTo(0,0); }); },
+  zoom(){ const src=S.route.name==='new'?(S.form&&S.form.img):(D.g&&D.g.case.img); openViewer(src); },
+  vclose(){ closeViewer(); }
+};
+
+/* 点击统一走 data-act */
+document.addEventListener('click',e=>{
+  const v=$('viewer'); if(!v.hidden&&e.target===v){ closeViewer(); return; }
+  const b=e.target.closest('[data-act]'); if(!b||b.disabled) return;
+  const fn=ACT[b.dataset.act]; if(!fn) return;
+  if(b.tagName==='BUTTON'&&b.type==='submit') e.preventDefault();
+  fn(b);
+});
+document.addEventListener('submit',e=>{ e.preventDefault(); if(e.target.id==='newform') ACT.create(); });
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){ if(!$('viewer').hidden){ closeViewer(); return; } if(S.wxguide){ ACT.wxclose(); return; } if(S.confirm){ ACT.nocf(); return; } }
+  if(e.key==='Tab'&&!$('viewer').hidden){ e.preventDefault(); const c=$('vclose'); if(c) c.focus(); return; }   // 看大图时焦点留在关闭按钮上
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest){ const z=e.target.closest('#scene [data-act]'); if(z&&z.tagName!=='BUTTON'){ e.preventDefault(); const fn=ACT[z.dataset.act]; if(fn) fn(z); } }
+});
+
+/* 涉案金额：逗号和小数点都当小数点用，填的是哪个就保留哪个（12,13 和 12.13 都是十二块一毛三）。
+   唯一的改动：中文（全角）逗号「，」换成英文（半角）逗号「,」。
+   只留数字和第一个小数点；整数最多 10 位，小数最多 2 位；光标留在原来那个数字后面。 */
+const amtSig = s => String(s||'').replace(/，/g,',').replace(/[^\d.,]/g,'');
+function fmtAmt(sig){
+  const m=/[.,]/.exec(sig); let int=m?sig.slice(0,m.index):sig; const dec=m?sig.slice(m.index+1).replace(/[.,]/g,'').slice(0,2):null;
+  int=int.replace(/^0+(?=\d)/,'').slice(0,10);
+  if(m&&int==='') int='0';
+  return m?int+m[0]+dec:int;
+}
+function priceInput(el){
+  const v=el.value, caret=el.selectionStart==null?v.length:el.selectionStart;
+  const all=amtSig(v); let before=amtSig(v.slice(0,caret)).length;
+  if(/^[.,]/.test(all)&&before>0) before++;                         // 开头补的 0 也算一位，光标才会落在小数点后面
+  const out=fmtAmt(all); let pos=0,n=0;
+  while(pos<out.length&&n<before){ if(/[\d.,]/.test(out[pos])) n++; pos++; }
+  if(out!==v) el.value=out;
+  try{ if(document.activeElement===el) el.setSelectionRange(pos,pos); }catch(x){}
+}
+
+/* 输入：按字符数限制长度，实时更新计数；输入法拼字时不截断 */
+function onInput(e){
+  const el=e.target, ds=el.dataset||{}; if(!('f' in ds||'v' in ds||'n' in ds)) return;
+  const max=+ds.max||0;
+  if(max&&!e.isComposing&&len(el.value)>max){ const p=el.selectionStart; el.value=cut(el.value,max); try{ el.setSelectionRange(Math.min(p,el.value.length),Math.min(p,el.value.length)); }catch(x){} }
+  if(ds.f==='price'&&!e.isComposing) priceInput(el);
+  const c=$('n-'+el.id); if(c&&max) c.textContent=len(el.value)+'/'+max;
+  if('f' in ds&&S.form){ S.form[ds.f]=el.value;
+    if(ds.f==='item'&&!S.form.manual){ const g=guess(el.value); if(g!==S.form.icon){ S.form.icon=g; document.querySelectorAll('.ico').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===g))); drawScene(false); } } }
+  else if('v' in ds) S.vote[ds.v]=el.value;
+  else if('n' in ds) S.note=el.value;
+}
+document.addEventListener('input',onInput);
+document.addEventListener('compositionend',onInput);
+document.addEventListener('change',async e=>{
+  const el=e.target;
+  if(el.id==='f-cur'&&S.form){ S.form.cur=CURS[el.value]?el.value:'EUR'; return; }
+  if(el.id!=='f-photo'||!S.form) return;
+  const file=el.files&&el.files[0]; if(!file) return;
+  const f=S.form; if(!/^image\//.test(file.type||'')){ S.msg='只能上传图片。'; render(); return; }
+  f.imgBusy=true; S.msg=''; render();
+  let d=null; try{ d=await compress(file); }catch(x){ d=null; }
+  f.imgBusy=false;
+  if(S.form!==f) return;
+  if(d){ f.img=d; } else S.msg='这张照片读不出来，换一张试试，或者选一个图标。';
+  render(); if(d){ const b=document.querySelector('[data-act=rmphoto]'); if(b) b.focus(); }
+});
+
+/* ───────────── 启动 ───────────── */
+/* 手机上在输入框里打字时，把法庭画面收上去；离开输入框再放下来。在输入框之间切换时不来回收放 */
+const isTyping = el => el && el.matches && el.matches('#panel input[type=text], #panel textarea');
+let typingT=null;
+document.addEventListener('focusin',e=>{ if(!isTyping(e.target)||!(MQ_PHONE&&MQ_PHONE.matches)) return; clearTimeout(typingT); document.documentElement.classList.add('typing'); });
+document.addEventListener('focusout',()=>{ clearTimeout(typingT); typingT=setTimeout(()=>{ if(!isTyping(document.activeElement)) document.documentElement.classList.remove('typing'); },80); });
+try{ if(MQ_PHONE){ const f=()=>drawScene(true); MQ_PHONE.addEventListener?MQ_PHONE.addEventListener('change',f):MQ_PHONE.addListener(f); } }catch(e){}   // 跨过手机/电脑的宽度时重画场景
+enter(parseRoute());
+})();
+
+
+</script>
+</body>
+</html>
