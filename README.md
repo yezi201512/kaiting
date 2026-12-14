@@ -3,6 +3,8 @@
 [![CI](https://github.com/yezi201512/kaiting/actions/workflows/ci.yml/badge.svg)](https://github.com/yezi201512/kaiting/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-7A3E86.svg)](LICENSE)
 
+**简体中文** | [English](README.en.md)
+
 想买又下不了手？开个庭，让朋友来判。
 
 一个朋友之间用的小网页：你写下想买的东西，把链接发给朋友，他们当陪审员，判你「准了」还是「驳回」，还可以留下意见。不用注册，不用下载。
@@ -13,8 +15,6 @@
   <img src="docs/images/desktop.jpg" alt="电脑上的首页：法庭场景里，戴手铐的小猫站在被告席后面" width="62%">
   <img src="docs/images/mobile.jpg" alt="手机上的发起页：法庭画面固定在顶部，下面是填写表单" width="27%">
 </p>
-
-[English](#english)
 
 ## 功能
 
@@ -91,18 +91,4 @@ npx wrangler dev  # 会自动先构建，并在本地模拟一个 D1
 
 ## 许可证
 
-[MIT](LICENSE)
-
----
-
-## English
-
-**你还是剁手吧** ("Just don't buy it") is a tiny web app for friends. You describe something you're tempted to buy and send the link to your friends. They act as the jury and vote **准了** (approved) or **驳回** (rejected), optionally leaving a comment, anonymously or under a name. The UI is in Chinese.
-
-- One Cloudflare Worker with the page inlined, plus a D1 database. No frameworks or runtime dependencies.
-- Without a backend the page runs as a local-only preview (localStorage).
-- One vote per browser (random visitor ID) plus a per-IP rate limit; the server stores only salted IP hashes.
-- `npm test` builds `dist/worker.js` and runs the API tests against an in-memory SQLite stand-in for D1.
-- Deploy by pasting `dist/worker.js` into the Cloudflare dashboard, or with `npm run deploy` (wrangler).
-
-Licensed under MIT.
+[MIT](LICENSE) © Aixing

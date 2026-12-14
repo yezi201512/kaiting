@@ -3,6 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "description": "你还是剁手吧：想买又下不了手？开个庭，让朋友来判。Cloudflare Worker + D1。",
+  "author": "Aixing (https://github.com/yezi201512)",
+  "homepage": "https://kaiting.aixing.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yezi201512/kaiting.git"
+  },
   "license": "MIT",
   "type": "module",
   "engines": {
